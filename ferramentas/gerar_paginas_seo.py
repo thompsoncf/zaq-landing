@@ -10,6 +10,10 @@ Uso (na raiz do repositório):
 
 Regra do conteúdo: nada aqui pode prometer o que a home não diz. Número só com
 data (o da home é de 29/10/2026); nome de cliente, nunca.
+
+A página de clínica é a do anúncio do Google e tem conteúdo próprio (CLINICA): o que
+ela diz do sistema foi conferido no Guia do Zaq. Quem chega pelo anúncio fala com a IA
+no número oficial; quem chega pelo site continua indo para o WHATS.
 """
 
 from __future__ import annotations
@@ -24,6 +28,8 @@ from urllib.parse import quote
 RAIZ = Path(__file__).resolve().parent.parent
 SITE = "https://zaq-ia.com"
 WHATS = "5586981885930"
+# O número oficial do Zaq, onde a IA responde primeiro. Só para quem vem do anúncio.
+WHATS_ANUNCIO = "5586995255525"
 HOJE = date.today().isoformat()
 
 # ---------------------------------------------------------------------------
@@ -36,12 +42,14 @@ RAMOS = [
         "nome": "Clínica",
         "titulo": "Sistema para clínica com IA no WhatsApp | Zaq",
         "h1": "Sistema para clínica, com IA no WhatsApp",
-        "descricao": "Agendamento por link, lembrete no WhatsApp, fila e chamada na TV, prontuário, orçamento de pacotes, caixa e repasse por profissional. Para estética, odonto, fisioterapia e consultório.",
-        "abertura": "O paciente marca pelo link e recebe o lembrete no WhatsApp; a IA atende quem chega pelo anúncio enquanto a recepção cuida da sala de espera e o profissional trabalha com fila e prontuário.",
+        "descricao": "A IA atende no WhatsApp e marca a consulta. Agenda, prontuário, caixa e repasse no mesmo lugar, com uma equipe que treina a sua, ajusta o sistema e acompanha de perto.",
+        "abertura": "A IA atende no WhatsApp e marca a consulta. Agenda, prontuário e caixa ficam no mesmo lugar. E a nossa equipe treina a sua, ajusta o sistema ao jeito da clínica e acompanha de perto.",
         "msg": "Oi! Tenho uma clínica e quero um orçamento do Zaq",
         "perguntas": [
             ("O paciente consegue marcar sozinho?", "Consegue. O link de agendamento mostra os horários livres; o paciente confirma, remarca ou cancela sozinho, e o lembrete sai no WhatsApp."),
             ("O Zaq tem prontuário?", "Tem: prontuário com evolução assinada, fotos e documentos, ao lado da fila de atendimento do profissional."),
+            ("A IA vai falar com o paciente no lugar da recepção?", "Só como você quiser: fora do horário da recepção ou o tempo todo. Quando alguém da equipe responde, a IA para naquela conversa."),
+            ("Quem vê os dados dos pacientes?", "Cada pessoa da equipe entra com o próprio acesso e vê só o que o perfil dela permite."),
         ],
     },
     {
@@ -186,6 +194,34 @@ RAMOS = [
     },
 ]
 
+# Só da página de clínica. Cada frase sobre o sistema foi conferida no Guia do Zaq em 27/12/2026.
+CLINICA = {
+    "conversa": [  # (quem fala, texto, hora)
+        ("paciente", "Oi, boa noite! Ainda dá pra marcar consulta com a dermatologista?", "22:04"),
+        ("zaq", "Boa noite, Luana! Dá sim. A Dra. Helena Prado tem quinta, às 9h ou às 14h30. Qual fica melhor?", "22:04"),
+        ("paciente", "Quinta às 9h", "22:05"),
+        ("zaq", "Prontinho! Consulta marcada, quinta, às 9h. Na véspera eu te lembro por aqui.", "22:06"),
+    ],
+    "perto": [
+        ("Antes de começar", "A gente ajusta o Zaq à clínica", "Entende como vocês atendem, cobram e pagam os profissionais, e deixa a agenda, as telas e as regras do seu jeito."),
+        ("Na virada", "Traz os dados e treina a equipe", "Recepção, profissionais e gestão aprendem cada um a sua parte, com a clínica funcionando."),
+        ("No dia a dia", "Acompanha e continua ajustando", "Travou, a sua equipe chama e fala com gente. Faltou alguma coisa para a sua clínica, a gente avalia e constrói."),
+    ],
+    "rotina": [  # (imagem, largura, altura, o que a tela mostra, título, texto)
+        ("clinica-vaga.webp", 760, 709, "Tela Vagas liberadas: um horário que abriu e os pacientes que cabem nele", "Cancelou? O Zaq chama outro paciente", "Ele mostra quem cabe no horário, a recepção aprova e o convite sai no WhatsApp. A vaga fica com quem responder primeiro."),
+        ("clinica-prontuario.webp", 760, 766, "Tela do prontuário com o rascunho escrito pela IA para o profissional revisar", "A IA escreve o rascunho do prontuário", "Com o OK do paciente, ela escuta a consulta e escreve. O profissional revisa, corrige e assina. O áudio não fica guardado."),
+        ("clinica-pacotes.webp", 760, 723, "Tela Pacotes: as sessões usadas de cada paciente e o botão de marcar a próxima", "Ninguém some no meio do pacote", "Cada atendimento finalizado desconta uma sessão, e uma tela mostra quem já pode marcar a próxima."),
+        ("clinica-repasse.webp", 760, 685, "Tela Repasse do mês: quanto cada profissional tem a receber", "O repasse se calcula sozinho", "Você define a regra de cada procedimento uma vez. Cada profissional vê só o dele, e no fim do mês você gera a conta a pagar num toque."),
+    ],
+    "vem": ["Cadastro dos pacientes e convênios", "Prontuário, com as fotos", "Agenda e histórico de atendimentos", "Receitas, atestados e outros documentos"],
+    "nao_vem": ["O financeiro antigo: ele fica no sistema de hoje, e o caixa começa novo no Zaq"],
+    "fecho": ("Veja o Zaq com a rotina da sua clínica.", "Mande uma mensagem no WhatsApp. A gente mostra o Zaq pela internet, e o orçamento vai por escrito."),
+    "anuncio": {
+        "msg": "Oi! Vi o Zaq no Google e quero uma demonstração para a minha clínica.",
+        "aviso": "Quem responde primeiro é a nossa IA. Depois, uma pessoa da equipe continua com você.",
+    },
+}
+
 # O que a IA faz, com as palavras da home (seções "A máquina de vendas").
 IA_ITENS = [
     ("Atende o primeiro contato", "A IA atende no seu WhatsApp, entende o que a pessoa quer, qualifica, marca a visita ou a reunião conferindo a agenda e passa para o vendedor certo. Fora do horário, ela responde."),
@@ -274,8 +310,8 @@ def sem_tags(t: str) -> str:
     return re.sub(r"<[^>]+>", "", t).strip()
 
 
-def link_whats(msg: str) -> str:
-    return f"https://wa.me/{WHATS}?text={quote(msg)}"
+def link_whats(msg: str, numero: str = WHATS) -> str:
+    return f"https://wa.me/{numero}?text={quote(msg)}"
 
 
 CSS = """
@@ -335,6 +371,45 @@ footer a{color:var(--text-dim)}
 a:focus-visible,summary:focus-visible{outline:2px solid var(--neon);outline-offset:3px}
 """
 
+# Só da página de clínica: as outras continuam com o CSS de sempre.
+CSS_CLINICA = """
+.wrap{max-width:1040px}
+.abre{display:grid;gap:34px;padding-bottom:18px}
+.so-anuncio{color:var(--text-dim);font-size:.92rem;max-width:44ch}
+.cena{position:relative;width:100%;max-width:400px;margin:8px auto 0;padding-bottom:50px}
+.fone{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#0D1511}
+.fone-topo{display:flex;justify-content:space-between;gap:10px;padding:13px 16px;background:var(--surface);border-bottom:1px solid var(--line);font-weight:600}
+.fone-topo span{font-weight:400;color:var(--text-dim);font-size:.9rem}
+.papo{display:flex;flex-direction:column;gap:9px;padding:16px 13px 62px;font-size:.95rem;line-height:1.42}
+.papo p{margin:0;max-width:85%;padding:9px 12px;border-radius:13px;background:var(--line);align-self:flex-start;border-top-left-radius:4px}
+.papo .zaq{align-self:flex-end;background:#0F4A36;border-radius:13px;border-top-right-radius:4px}
+.papo time{display:block;text-align:right;font-size:.8rem;color:#A9BDB2;margin-top:2px}
+.marcou{position:absolute;right:0;bottom:0;left:28px;display:grid;grid-template-columns:auto 1fr;column-gap:15px;align-items:center;background:var(--text);color:#0A0F0C;border-radius:15px;padding:14px 16px}
+.marcou b{font-family:var(--display);font-weight:800;font-size:1.5rem;color:#0B6B45;grid-row:span 2}
+.marcou span{font-size:.88rem;color:#42534A}
+.fases{list-style:none;display:grid;margin-top:20px}
+.fases li{border-top:1px solid var(--neon-borda);padding:18px 0}
+.fases .quando{color:var(--neon);font-size:.92rem;font-weight:600;margin:0}
+.fases h3{font-size:1.2rem;margin-top:5px}
+.fases .dim{margin-top:7px}
+.rotina{display:grid;gap:34px;margin-top:20px}
+.rotina .tela{height:330px;overflow:hidden;border:1px solid var(--neon-borda);background:var(--neon-fundo);border-radius:16px;padding:18px 18px 0;margin:0}
+.rotina img{max-width:400px;margin:0 auto;border:0;border-radius:11px 11px 0 0}
+.rotina h3{font-size:1.2rem}
+.rotina .dim{margin-top:6px}
+.troca{display:grid;gap:26px;margin-top:8px}
+.troca h3{padding-bottom:10px;border-bottom:2px solid var(--neon)}
+.troca div+div h3{border-color:var(--text-faint)}
+.troca ul{list-style:none}
+.troca li{padding:11px 0;border-bottom:1px solid var(--line);color:var(--text-dim)}
+@media(min-width:760px){
+.abre{grid-template-columns:1.1fr .9fr;align-items:center;gap:52px}
+.fases{grid-template-columns:repeat(3,1fr);gap:30px}
+.rotina{grid-template-columns:1fr 1fr;gap:38px 28px}
+.troca{grid-template-columns:1.25fr .75fr;gap:48px}
+}
+"""
+
 FONTES = (
     '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
     '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
@@ -384,6 +459,76 @@ def bloco_ia() -> str:
     return f'<section id="ia"><h2>Onde a IA trabalha por você</h2>\n<div class="ia">\n{itens}\n</div>\n<p class="dim">Mais detalhes em <a href="/{PAGINA_IA["slug"]}.html">IA no WhatsApp para empresas</a>.</p></section>'
 
 
+def conversa_clinica() -> str:
+    falas = "\n".join(
+        f'<p class="{quem}">{e(txt)}<time>{hora}</time></p>' for quem, txt, hora in CLINICA["conversa"]
+    )
+    return f"""<div class="cena">
+<div class="fone"><div class="fone-topo">Sua clínica<span>seg, 22:04</span></div>
+<div class="papo">
+{falas}
+</div></div>
+<div class="marcou"><b>9:00</b><strong>Luana Torres</strong><span>Já está na agenda de quinta</span></div>
+</div>"""
+
+
+def bloco_perto() -> str:
+    fases = "\n".join(
+        f'<li><p class="quando">{e(q)}</p><h3>{e(t)}</h3><p class="dim">{e(d)}</p></li>' for q, t, d in CLINICA["perto"]
+    )
+    return f"""<section id="acompanhamento"><h2>Você não fica sozinho com o sistema</h2>
+<p class="dim">Sistema parado é dinheiro jogado fora. Por isso a nossa equipe fica junto até a sua usar o Zaq de verdade, e continua por perto depois.</p>
+<ol class="fases">
+{fases}
+</ol></section>"""
+
+
+def bloco_rotina() -> str:
+    telas = "\n".join(
+        f'<div><figure class="tela"><img src="/app/{img}" alt="{e(alt)}" width="{larg}" height="{alt_px}" loading="lazy"></figure><h3>{e(t)}</h3><p class="dim">{e(d)}</p></div>'
+        for img, larg, alt_px, alt, t, d in CLINICA["rotina"]
+    )
+    return f"""<section id="rotina"><h2>O que muda na rotina da clínica</h2>
+<div class="rotina">
+{telas}
+</div>
+<p class="dim">E ao lado de cada conversa a IA sugere a resposta, resume e mostra o próximo passo. Mais detalhes em <a href="/{PAGINA_IA["slug"]}.html">IA no WhatsApp para empresas</a>. As telas são do sistema, com pacientes inventados.</p></section>"""
+
+
+def bloco_troca() -> str:
+    def itens(chave: str) -> str:
+        return "".join(f"<li>{e(i)}</li>" for i in CLINICA[chave])
+
+    return f"""<section id="troca"><h2>Já usa outro sistema? A gente ajuda a trazer</h2>
+<div class="troca">
+<div><h3>O que costuma vir</h3><ul>{itens("vem")}</ul></div>
+<div><h3>O que não vem</h3><ul>{itens("nao_vem")}</ul></div>
+</div>
+<p class="dim">Depende do que o seu sistema deixa exportar. A gente confere isso antes de você decidir.</p></section>"""
+
+
+def script_anuncio() -> str:
+    """Quem vem do anúncio do Google fala com a IA do número oficial, com a mensagem que diz de onde veio.
+
+    O link do anúncio leva utm_source=google&utm_medium=cpc; o gclid e os irmãos dele cobrem a marcação
+    automática. Sem script, ou vindo de outro lugar, o botão fica como o HTML já traz: o WHATS.
+    """
+    destino = json.dumps(link_whats(CLINICA["anuncio"]["msg"], WHATS_ANUNCIO))
+    return f"""<script>
+(function(){{
+  var q=new URLSearchParams(location.search);
+  var anuncio=q.has('gclid')||q.has('gbraid')||q.has('wbraid')||(q.get('utm_source')==='google'&&q.get('utm_medium')==='cpc');
+  if(!anuncio)return;
+  document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function(a){{
+    a.href={destino};
+    a.textContent=a.textContent.replace('orçamento','demonstração');
+  }});
+  document.querySelectorAll('.so-anuncio').forEach(function(p){{p.hidden=false}});
+}})();
+</script>
+"""
+
+
 def bloco_numeros() -> str:
     nums, nota = ler_numeros_da_home()
     cartoes = "\n".join(f"<div><b>{sem_tags(v)}</b><span>{sem_tags(l)}</span></div>" for v, l in nums)
@@ -397,9 +542,19 @@ def bloco_ramos(exceto: str | None = None) -> str:
     return f'<section id="ramos"><h2>O Zaq em outros ramos</h2>\n<div class="ramos">\n{links}\n</div></section>'
 
 
-def pagina(*, slug, titulo, descricao, eyebrow, h1, abertura, corpo, perguntas, msg, nome_trilha) -> str:
+FECHO = ("Me conta o seu ramo.", "Uma mensagem no WhatsApp e a gente te mostra o Zaq falando a sua língua. Cada negócio é um orçamento, por escrito.")
+
+
+def pagina(*, slug, titulo, descricao, eyebrow, h1, abertura, corpo, perguntas, msg, nome_trilha,
+           css_extra="", ao_lado="", fecho=FECHO, no_fim="") -> str:
     url = f"{SITE}/{slug}.html"
     zap = link_whats(msg)
+    topo = f"""<p class="eyebrow">{e(eyebrow)}</p>
+<h1>{e(h1)}</h1>
+<p class="sub">{e(abertura)}</p>
+<a class="cta" href="{e(zap)}" target="_blank" rel="noopener">Pedir orçamento no WhatsApp →</a>"""
+    if ao_lado:
+        topo = f'<div class="abre"><div>\n{topo}\n<p class="so-anuncio" hidden>{e(CLINICA["anuncio"]["aviso"])}</p>\n</div>\n{ao_lado}\n</div>'
     return f"""<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -418,7 +573,7 @@ def pagina(*, slug, titulo, descricao, eyebrow, h1, abertura, corpo, perguntas, 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 {FONTES}
 {schema_pagina(slug, nome_trilha, perguntas)}
-<style>{CSS}</style>
+<style>{CSS}{css_extra}</style>
 </head>
 <body>
 <!-- Gerado por ferramentas/gerar_paginas_seo.py: edite lá, não aqui. -->
@@ -426,24 +581,22 @@ def pagina(*, slug, titulo, descricao, eyebrow, h1, abertura, corpo, perguntas, 
 <nav><div class="wrap nav-in"><a class="logo" href="/"><span class="mark">Z</span>Zaq</a><a class="nav-cta" href="{e(zap)}" target="_blank" rel="noopener">Pedir orçamento</a></div></nav>
 <header><div class="wrap">
 <p class="trilha"><a href="/">Zaq</a> › {e(nome_trilha)}</p>
-<p class="eyebrow">{e(eyebrow)}</p>
-<h1>{e(h1)}</h1>
-<p class="sub">{e(abertura)}</p>
-<a class="cta" href="{e(zap)}" target="_blank" rel="noopener">Pedir orçamento no WhatsApp →</a>
+{topo}
 </div></header>
 <main><div class="wrap">
 {corpo}
 {bloco_perguntas(perguntas)}
-<div class="fecha"><h2>Me conta o seu ramo.</h2><p class="dim">Uma mensagem no WhatsApp e a gente te mostra o Zaq falando a sua língua. Cada negócio é um orçamento, por escrito.</p><a class="cta" href="{e(zap)}" target="_blank" rel="noopener">Falar no WhatsApp →</a></div>
+<div class="fecha"><h2>{e(fecho[0])}</h2><p class="dim">{e(fecho[1])}</p><a class="cta" href="{e(zap)}" target="_blank" rel="noopener">Falar no WhatsApp →</a></div>
 </div></main>
 <footer><div class="wrap"><p><b>Zaq</b> · sistema com IA no WhatsApp · feito em Teresina, Piauí 🇧🇷</p><p><a href="/">início</a> · <a href="/{PAGINA_IA["slug"]}.html">IA no WhatsApp</a> · <a href="/{PAGINA_TERESINA["slug"]}.html">Teresina</a> · <a href="/atualizacoes.html">o que mudou</a> · <a href="/seja-parceiro.html">seja parceiro</a> · <a href="https://app.zaq-ia.com/login">entrar</a></p></div></footer>
-</body>
+{no_fim}</body>
 </html>
 """
 
 
 def pagina_ramo(r: dict, home: dict) -> str:
     dados = home[r["id"]]
+    clinica = r["id"] == "clinica"
     itens = "\n".join(f"<li>{i}</li>" for i in dados["itens"])  # já é HTML revisado da home
     corpo = f"""<section id="recursos"><h2>O que o Zaq faz para {e(r["nome"].lower())}</h2>
 <p class="dim">{e(sem_tags(dados["frase"]))} Para {e(sem_tags(dados["quem"]))}.</p>
@@ -452,13 +605,17 @@ def pagina_ramo(r: dict, home: dict) -> str:
 </ul>
 <figure><img src="{e(dados["img"])}" alt="{e(dados["img_alt"])}" width="960" height="597" loading="lazy"><figcaption>{e(dados["img_alt"])}</figcaption></figure>
 </section>
-{bloco_ia()}
-{bloco_numeros()}
+{bloco_rotina() if clinica else bloco_ia()}
+{bloco_troca() + chr(10) if clinica else ""}{bloco_numeros()}
 {bloco_ramos(exceto=r["id"])}"""
+    proprio = {}
+    if clinica:
+        corpo = f"{bloco_perto()}\n{corpo}"
+        proprio = {"css_extra": CSS_CLINICA, "ao_lado": conversa_clinica(), "fecho": CLINICA["fecho"], "no_fim": script_anuncio()}
     return pagina(
         slug=r["slug"], titulo=r["titulo"], descricao=r["descricao"], eyebrow=f"Zaq para {r['nome'].lower()}",
         h1=r["h1"], abertura=r["abertura"], corpo=corpo, perguntas=r["perguntas"] + PERGUNTAS_GERAIS,
-        msg=r["msg"], nome_trilha=r["nome"],
+        msg=r["msg"], nome_trilha=r["nome"], **proprio,
     )
 
 
