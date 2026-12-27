@@ -13,7 +13,7 @@ Preço sob orçamento (setup mais mensalidade), sem plano de prateleira. Contato
 
 ## Ramos
 
-- [Clínica](https://zaq-ia.com/sistema-para-clinica.html): Agendamento por link, lembrete no WhatsApp, fila e chamada na TV, prontuário, orçamento de pacotes, caixa e repasse por profissional. Para estética, odonto, fisioterapia e consultório.
+- [Clínica](https://zaq-ia.com/sistema-para-clinica.html): A IA atende no WhatsApp e marca a consulta. Agenda, prontuário, caixa e repasse no mesmo lugar, com uma equipe que treina a sua, ajusta o sistema e acompanha de perto.
 - [Hospital](https://zaq-ia.com/sistema-para-hospital.html): Para hospital-dia, centro de diagnóstico, maternidade e pronto atendimento: consultas, exames, cirurgias e procedimentos separados, funil próprio, chamada na TV com voz, prontuário e caixa.
 - [Eventos e festas](https://zaq-ia.com/sistema-para-buffet-e-eventos.html): Para buffet, espaço de festas, cerimonial e decoração: a data e os convidados lidos na conversa do WhatsApp, aviso de data ocupada, proposta por link, contrato e sinal via Pix.
 - [Stand de vendas](https://zaq-ia.com/sistema-para-venda-de-stands.html): Para feira, outlet, bazar e evento com stands: mapa público com pré-reserva, funil do lojista que anda sozinho, contrato por empresa, sinal via Pix e custo por stand vendido.
