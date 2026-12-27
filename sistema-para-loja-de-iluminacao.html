@@ -88,6 +88,43 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center}
 footer p{color:var(--text-faint);font-size:13px;margin-top:6px}
 footer a{color:var(--text-dim)}
 a:focus-visible,summary:focus-visible{outline:2px solid var(--neon);outline-offset:3px}
+
+.minis{display:grid;gap:26px;margin-top:18px}
+.minis .mini{margin:0}
+.mini a{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.mini a:hover{border-color:var(--neon)}
+.mini img{border:0;border-radius:0}
+.mini h3{color:var(--text);margin-top:12px}
+.mini figcaption{margin-top:0}
+.mini figcaption p{font-size:.95rem;color:var(--text-dim);margin-top:4px}
+.zap{display:grid;gap:30px;margin-top:20px}
+.zap .mini{margin:0}
+.aparelho{width:100%;max-width:360px;margin:0 auto;display:flex;flex-direction:column;gap:9px;background:#0D1511;border:1px solid var(--line);border-radius:22px;padding:18px 14px;font-size:.93rem;line-height:1.42}
+.aparelho .quem-fala{align-self:center;font-size:.8rem;color:var(--text-dim);background:var(--surface);border-radius:999px;padding:4px 12px}
+.aparelho .msg{max-width:88%;padding:9px 12px;border-radius:13px;background:var(--line);align-self:flex-start;border-top-left-radius:4px}
+.aparelho .out{align-self:flex-end;background:#0F4A36;border-radius:13px;border-top-right-radius:4px}
+.aparelho .t{display:block;text-align:right;font-size:.75rem;color:#A9BDB2;margin-top:2px}
+.aparelho .summary{background:rgba(0,0,0,.25);border-radius:10px;padding:9px 11px;margin-top:7px;display:grid;gap:5px;font-size:.86rem}
+.aparelho .row{display:flex;justify-content:space-between;gap:12px}
+.aparelho .row b{text-align:right}
+.aparelho .ok,.aparelho .link{color:var(--neon-bright)}
+.no-app{margin-top:34px}
+.fones{display:flex;gap:16px;overflow-x:auto;margin-top:14px;padding-bottom:10px;scroll-snap-type:x mandatory}
+.fones figure{flex:0 0 200px;margin:0;scroll-snap-align:start}
+@media(max-width:679px){
+.mini a{aspect-ratio:4/3}
+.mini img{width:168%;max-width:none}
+.conversa img{width:205%;margin-left:-57%}
+}
+@media(min-width:680px){
+.minis{grid-template-columns:1fr 1fr;gap:28px 22px}
+.minis .mini:first-child:nth-last-child(odd){grid-column:1/-1}
+.fones{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible}
+}
+@media(min-width:900px){
+.wrap{max-width:1040px}
+.zap{grid-template-columns:340px 1fr;align-items:center;gap:36px}
+}
 </style>
 </head>
 <body>
@@ -112,6 +149,13 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--neon);outline-offs
 </ul>
 <figure><img src="/app/tela-led.webp" alt="Estoque por endereço da loja de iluminação no Zaq" width="960" height="690" loading="lazy"><figcaption>Estoque por endereço da loja de iluminação no Zaq</figcaption></figure>
 </section>
+<section id="telas"><h2>Mais telas por dentro</h2>
+<p class="dim">Toque numa tela para ver inteira. São do sistema, com empresa e pessoas inventadas.</p>
+<div class="minis">
+<figure class="mini"><a href="/app/tela-led-orcamentos.webp" target="_blank" rel="noopener" title="Abrir a tela inteira"><img src="/app/tela-led-orcamentos.webp" alt="Orçamentos da loja de iluminação no Zaq: valor em aberto, vendedor e situação de cada um" width="1200" height="746" loading="lazy"></a><figcaption><h3>Os orçamentos que estão na rua</h3><p>Quanto está em aberto, quem está sem resposta e o que vence em dois dias.</p></figcaption></figure>
+<figure class="mini"><a href="/app/tela-led-funil.webp" target="_blank" rel="noopener" title="Abrir a tela inteira"><img src="/app/tela-led-funil.webp" alt="Funil da loja de iluminação no Zaq: do contato novo à visita técnica" width="1200" height="746" loading="lazy"></a><figcaption><h3>Do contato à visita técnica</h3><p>Quem chegou, quem pediu orçamento e em que pé está, com o vendedor de cada cliente.</p></figcaption></figure>
+<figure class="mini"><a href="/app/tela-led-produtos.webp" target="_blank" rel="noopener" title="Abrir a tela inteira"><img src="/app/tela-led-produtos.webp" alt="Cadastro de produtos da loja de iluminação no Zaq, com preço, saldo e o que está abaixo do mínimo" width="1200" height="746" loading="lazy"></a><figcaption><h3>Produto com preço e saldo</h3><p>Busca por descrição ou código, e o que está abaixo do mínimo salta aos olhos.</p></figcaption></figure>
+</div></section>
 <section id="acompanhamento"><h2>Você não fica sozinho com o sistema</h2>
 <p class="dim">Sistema parado é dinheiro jogado fora. Por isso a nossa equipe fica junto até a sua usar o Zaq de verdade, e continua por perto depois.</p>
 <ol class="fases">
@@ -145,6 +189,28 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--neon);outline-offs
 <div><b>90</b><span>contratos assinados pelo celular, sem papel</span></div>
 </div>
 <p class="nota">números do próprio sistema em 27/12/2026</p></section>
+<section id="whatsapp"><h2>No WhatsApp, funciona assim</h2>
+<div class="zap">
+<div class="aparelho">
+<span class="quem-fala">a arquiteta fala com a loja</span>
+<div class="msg out">Preciso de 40 m de fita LED 2700K com perfil, pra uma sala de estar<span class="t">10:12</span></div>
+<div class="msg in">Montei assim 👇
+<div class="summary"><div class="row"><span>💡 Fita 2700K</span><b>40 m · 2 rolos</b></div><div class="row"><span>📏 Perfil + difusor</span><b>14 varas</b></div><div class="row"><span>🔌 Fonte</span><b>2 un · 150 W</b></div><div class="row"><span>💰 Total</span><b>R$ 2.860,00</b></div><div class="ok">✓ Tudo em estoque · orçamento 2207 enviado</div></div>
+<span class="t">10:13</span>
+</div>
+<div class="msg out">aprovado, pode faturar<span class="t">10:40</span></div>
+<div class="msg in">Aceite registrado pelo link. A expedição já separa e o projeto entrou na agenda da loja 📦<span class="t">10:40</span></div>
+</div>
+<figure class="mini conversa"><a href="/app/zap-led.webp" target="_blank" rel="noopener" title="Abrir a tela inteira"><img src="/app/zap-led.webp" alt="Tela de atendimento do Zaq para iluminação e led: a lista de conversas, a conversa aberta e a resposta sugerida pela IA" width="1200" height="746" loading="lazy"></a>
+<figcaption><h3>E é isto que a sua equipe vê</h3><p>Todas as conversas num lugar só. Ao lado, a IA sugere a resposta, resume a conversa e diz o que a pessoa quer.</p></figcaption></figure>
+</div>
+<h3 class="no-app">E no celular da sua equipe</h3>
+<div class="fones">
+<figure><img src="/app/vendedor-fila.webp" alt="App do vendedor no Zaq: a lista de leads e de quem é a vez de responder" width="560" height="1212" loading="lazy"><figcaption>O vendedor vê de quem é a vez</figcaption></figure>
+<figure><img src="/app/vendedor-lead.webp" alt="App do vendedor no Zaq: a conversa com o cliente aberta no celular" width="560" height="1212" loading="lazy"><figcaption>Responde o cliente do celular</figcaption></figure>
+<figure><img src="/app/gestor-visao.webp" alt="App do gestor no Zaq: fechado na semana, leads novos e o funil do time" width="560" height="1212" loading="lazy"><figcaption>O gestor acompanha a equipe</figcaption></figure>
+<figure><img src="/app/agenda-cockpit.webp" alt="Agenda no app do Zaq: os compromissos de hoje e dos próximos dias" width="560" height="1212" loading="lazy"><figcaption>A agenda do dia no bolso</figcaption></figure>
+</div></section>
 <section id="ramos"><h2>O Zaq em outros ramos</h2>
 <div class="ramos">
 <a href="/sistema-para-clinica.html">Clínica</a>

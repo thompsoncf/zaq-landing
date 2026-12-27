@@ -292,6 +292,78 @@ CLINICA = {
     },
 }
 
+# As telas do sistema em cada página de ramo (27/12/2026): todas fotografadas no Zaq de verdade, com empresa e pessoas
+# inventadas. A primeira tela do ramo continua vindo da home; estas são as outras. (imagem, o que aparece, título, texto)
+TELA_TAM = (1200, 746)
+TELAS = {
+    "clinica": [
+        ("tela-clinica-agenda.webp", "Agenda da clínica no Zaq: uma coluna por profissional, com quem confirmou e quem chegou", "A agenda de todos, lado a lado", "Uma coluna por profissional, com quem confirmou, quem chegou e o que falta receber."),
+    ],
+    "policlinica": [
+        ("tela-policlinica-hoje.webp", "Tela Hoje da policlínica no Zaq: chegando, na espera, em atendimento e saindo", "A recepção vê o dia ao vivo", "Quem está chegando, quem espera e há quanto tempo, quem está em atendimento e quem vai sair."),
+        ("tela-policlinica-caixa.webp", "Caixa da recepção no Zaq: pacientes a receber hoje e a venda aberta", "Ninguém sai sem passar no caixa", "O que cada paciente tem a pagar já aparece na lista. É escolher, receber e pronto."),
+        ("tela-policlinica-pacientes.webp", "Lista de pacientes da policlínica no Zaq, com o próximo horário e a situação de cada ficha", "A ficha de cada paciente, à mão", "Último atendimento, próximo horário e o que falta completar, com a conversa a um toque."),
+    ],
+    "hospital": [
+        ("tela-hospital-cirurgia.webp", "Mapa do centro cirúrgico no Zaq: três salas, com as cirurgias e a limpeza do dia", "O mapa do centro cirúrgico", "Cada sala com as cirurgias do dia, a hora de cada uma e a limpeza entre uma e outra."),
+        ("tela-hospital-farmacia.webp", "Farmácia do hospital no Zaq: o que tem na farmácia, no posto e o que vence primeiro", "A farmácia e os postos no mesmo lugar", "Quanto tem em cada posto, o que repor hoje e o que vence primeiro."),
+    ],
+    "eventos": [
+        ("tela-eventos-agenda.webp", "Agenda do salão de festas no Zaq: o mês com as festas marcadas e os sábados livres de cada mês", "Os sábados livres, mês a mês", "A agenda mostra as festas marcadas e conta quantos sábados ainda dá para vender."),
+        ("tela-eventos-propostas.webp", "Propostas do salão no Zaq: data da festa, convidados, valor e o próximo passo de cada uma", "Cada proposta com o próximo passo", "Data da festa, convidados, valor e sinal. E o botão do que falta fazer."),
+        ("tela-eventos-financeiro.webp", "Financeiro do salão no Zaq: o que entrou, o que saiu e quanto sobrou no mês", "O que entrou e o que sobrou", "Sinal, parcela e saldo de cada festa entram no mês certo, e a sobra aparece na hora."),
+    ],
+    "estandes": [
+        ("tela-estandes-propostas.webp", "Propostas da feira no Zaq: cada lojista com o valor do stand e o próximo passo", "Cada lojista com o próximo passo", "Proposta enviada, sinal recebido, o que falta mandar. Nada depende da memória de alguém."),
+        ("tela-estandes-financeiro.webp", "Financeiro da feira no Zaq: sinais e parcelas dos stands e quanto sobrou no mês", "Sinais e parcelas no lugar", "O que cada lojista pagou e quanto a feira já deixou no mês."),
+    ],
+    "led": [
+        ("tela-led-orcamentos.webp", "Orçamentos da loja de iluminação no Zaq: valor em aberto, vendedor e situação de cada um", "Os orçamentos que estão na rua", "Quanto está em aberto, quem está sem resposta e o que vence em dois dias."),
+        ("tela-led-funil.webp", "Funil da loja de iluminação no Zaq: do contato novo à visita técnica", "Do contato à visita técnica", "Quem chegou, quem pediu orçamento e em que pé está, com o vendedor de cada cliente."),
+        ("tela-led-produtos.webp", "Cadastro de produtos da loja de iluminação no Zaq, com preço, saldo e o que está abaixo do mínimo", "Produto com preço e saldo", "Busca por descrição ou código, e o que está abaixo do mínimo salta aos olhos."),
+    ],
+    "otica": [
+        ("tela-otica-funil.webp", "Funil da ótica no Zaq: receita recebida, orçamento enviado, no laboratório e pronto para retirar", "Da receita ao óculos pronto", "Cada cliente na sua etapa: receita recebida, orçamento, laboratório e pronto para retirar."),
+        ("tela-otica-financeiro.webp", "Financeiro da ótica no Zaq: o sinal e o saldo de cada ordem de serviço", "O sinal e o saldo de cada OS", "O dinheiro da ordem de serviço entra sozinho no financeiro, com o nome do cliente."),
+    ],
+    "suplementos": [
+        ("tela-suplementos-caixa.webp", "Caixa da loja de suplementos no Zaq: vendido no dia e os produtos que mais saem", "Venda no balcão em poucos toques", "Os produtos que mais saem viram botão, e o estoque baixa sozinho."),
+        ("tela-suplementos-produtos.webp", "Produtos da loja de suplementos no Zaq, com saldo, preço e margem", "Saldo, preço e margem", "Quanto tem, quanto rende e o que já está abaixo do mínimo."),
+    ],
+    "hortifruti": [
+        ("tela-hortifruti-embalagem.webp", "Embalagem das cestas do hortifrúti no Zaq: cliente, endereço e botão de embalado", "Uma cesta de cada vez", "O nome, o endereço e os itens de cada cesta, com a etiqueta e o botão de embalado."),
+        ("tela-hortifruti-caixa.webp", "Caixa do hortifrúti no Zaq: vendido no dia e os produtos que mais saem", "O balcão no mesmo sistema", "Quem compra na hora passa pelo caixa, e o saldo de cada produto se acerta."),
+    ],
+    "prefeitura": [
+        ("tela-prefeitura-painel.webp", "Contratos com prefeituras no Zaq: saldo a faturar, a receber e o que vence", "Todos os contratos numa tela", "Quanto falta faturar, quanto falta receber e qual contrato está para vencer."),
+        ("tela-prefeitura-pedidos.webp", "Pedidos das prefeituras no Zaq: em conferência, em entrega e entregue sem nota", "O pedido, do papel à entrega", "Cada pedido com a sua etapa, e o aviso do que foi entregue e ainda não virou nota."),
+        ("tela-prefeitura-faturamento.webp", "Faturamento dos contratos no Zaq: entregue sem nota e a receber por prefeitura", "O que falta faturar", "Entregue sem nota, a receber e há quanto tempo, por prefeitura e por contrato."),
+        ("tela-prefeitura-entregas.webp", "Entregas às prefeituras no Zaq: montar a carga e o que está na rota", "A carga montada por rota", "Os pedidos prontos, a rota, o motorista e o que ainda está na rua."),
+    ],
+    "obras": [
+        ("tela-obras-casa.webp", "Ficha de uma casa em obra no Zaq: gasto, venda e margem previstas e os papéis pendentes", "Quanto a casa custou até hoje", "Gasto contra o previsto, margem, custo por metro e os papéis que travam o repasse."),
+        ("tela-obras-funil.webp", "Pré-venda da construtora no Zaq: quem pediu obra, quem ficou para depois e o valor de cada um", "Quem quer construir com você", "Cada pessoa que chamou, com a última mensagem, o valor e quem da equipe está cuidando."),
+    ],
+    "seguros": [
+        ("tela-seguros-funil.webp", "Funil da corretora no Zaq: contatado, cotação enviada e proposta", "Da conversa à cotação", "Quem pediu, quem já recebeu a cotação e quem está esperando resposta."),
+        ("tela-seguros-carteira.webp", "Carteira de apólices no Zaq: segurado, seguradora, ramo, fim da vigência e prêmio", "A carteira inteira numa lista", "Segurado, seguradora, fim da vigência e prêmio, com busca por nome, placa ou número."),
+    ],
+    "servicos": [
+        ("tela-servicos-funil.webp", "Funil da empresa de serviços no Zaq: contatado, reunião marcada e proposta", "Do primeiro contato à proposta", "Cada empresa na sua etapa, com o valor e a última mensagem."),
+        ("tela-servicos-agenda.webp", "Agenda da empresa de serviços no Zaq: o mês com as reuniões e os próximos compromissos", "As reuniões do mês", "O que tem hoje e nos próximos dias, com quem e a que horas."),
+        ("tela-servicos-financeiro.webp", "Financeiro da empresa de serviços no Zaq: o que entrou, o que saiu e quanto sobrou no mês", "Quanto sobrou no mês", "As mensalidades que entraram, o que saiu e a sobra, sem planilha."),
+    ],
+}
+
+# O app de quem vende: só para os ramos que têm vendedor e funil (as telas falam de lead, proposta e comissão).
+APP_RAMOS = ("eventos", "estandes", "led", "seguros", "servicos")
+APP_TELAS = [
+    ("vendedor-fila.webp", "App do vendedor no Zaq: a lista de leads e de quem é a vez de responder", "O vendedor vê de quem é a vez"),
+    ("vendedor-lead.webp", "App do vendedor no Zaq: a conversa com o cliente aberta no celular", "Responde o cliente do celular"),
+    ("gestor-visao.webp", "App do gestor no Zaq: fechado na semana, leads novos e o funil do time", "O gestor acompanha a equipe"),
+    ("agenda-cockpit.webp", "Agenda no app do Zaq: os compromissos de hoje e dos próximos dias", "A agenda do dia no bolso"),
+]
+
 # O que a IA faz, com as palavras da home (seções "A máquina de vendas").
 IA_ITENS = [
     ("Atende o primeiro contato", "A IA atende no seu WhatsApp, entende o que a pessoa quer, qualifica, marca a visita ou a reunião conferindo a agenda e passa para o vendedor certo. Fora do horário, ela responde."),
@@ -362,6 +434,19 @@ def ler_ramos_da_home() -> dict[str, dict]:
             "img_tam": (img.group(3), img.group(4)),
         }
     return achados
+
+
+def ler_conversas_da_home() -> dict[str, str]:
+    """A conversa de WhatsApp que a home mostra em cada ramo, sem a animação: o mesmo texto, para não ter duas versões."""
+    texto = (RAIZ / "index.html").read_text(encoding="utf-8")
+    achadas = {}
+    for m in re.finditer(r'<div class="chat" data-chat="(\w+)">(.*?)\n        </div>', texto, re.S):
+        falas = re.sub(r' (?:data-step|style="[^"]*")', "", m.group(2))
+        achadas[m.group(1)] = "\n".join(linha.strip() for linha in falas.strip().splitlines())
+    faltam = [r["id"] for r in RAMOS if r["id"] not in achadas]
+    if faltam:
+        raise SystemExit(f"a home não tem a conversa de {faltam}; ajuste o gerador")
+    return achadas
 
 
 def ler_numeros_da_home() -> tuple[list[tuple[str, str]], str]:
@@ -461,6 +546,46 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center}
 footer p{color:var(--text-faint);font-size:13px;margin-top:6px}
 footer a{color:var(--text-dim)}
 a:focus-visible,summary:focus-visible{outline:2px solid var(--neon);outline-offset:3px}
+"""
+
+# Só das páginas de ramo: as telas em miniatura, a conversa do WhatsApp e o app da equipe.
+CSS_RAMO = """
+.minis{display:grid;gap:26px;margin-top:18px}
+.minis .mini{margin:0}
+.mini a{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.mini a:hover{border-color:var(--neon)}
+.mini img{border:0;border-radius:0}
+.mini h3{color:var(--text);margin-top:12px}
+.mini figcaption{margin-top:0}
+.mini figcaption p{font-size:.95rem;color:var(--text-dim);margin-top:4px}
+.zap{display:grid;gap:30px;margin-top:20px}
+.zap .mini{margin:0}
+.aparelho{width:100%;max-width:360px;margin:0 auto;display:flex;flex-direction:column;gap:9px;background:#0D1511;border:1px solid var(--line);border-radius:22px;padding:18px 14px;font-size:.93rem;line-height:1.42}
+.aparelho .quem-fala{align-self:center;font-size:.8rem;color:var(--text-dim);background:var(--surface);border-radius:999px;padding:4px 12px}
+.aparelho .msg{max-width:88%;padding:9px 12px;border-radius:13px;background:var(--line);align-self:flex-start;border-top-left-radius:4px}
+.aparelho .out{align-self:flex-end;background:#0F4A36;border-radius:13px;border-top-right-radius:4px}
+.aparelho .t{display:block;text-align:right;font-size:.75rem;color:#A9BDB2;margin-top:2px}
+.aparelho .summary{background:rgba(0,0,0,.25);border-radius:10px;padding:9px 11px;margin-top:7px;display:grid;gap:5px;font-size:.86rem}
+.aparelho .row{display:flex;justify-content:space-between;gap:12px}
+.aparelho .row b{text-align:right}
+.aparelho .ok,.aparelho .link{color:var(--neon-bright)}
+.no-app{margin-top:34px}
+.fones{display:flex;gap:16px;overflow-x:auto;margin-top:14px;padding-bottom:10px;scroll-snap-type:x mandatory}
+.fones figure{flex:0 0 200px;margin:0;scroll-snap-align:start}
+@media(max-width:679px){
+.mini a{aspect-ratio:4/3}
+.mini img{width:168%;max-width:none}
+.conversa img{width:205%;margin-left:-57%}
+}
+@media(min-width:680px){
+.minis{grid-template-columns:1fr 1fr;gap:28px 22px}
+.minis .mini:first-child:nth-last-child(odd){grid-column:1/-1}
+.fones{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible}
+}
+@media(min-width:900px){
+.wrap{max-width:1040px}
+.zap{grid-template-columns:340px 1fr;align-items:center;gap:36px}
+}
 """
 
 # Só da página de clínica: a conversa ao lado do título, a rotina com as telas e a largura maior.
@@ -618,6 +743,46 @@ def script_anuncio() -> str:
 """
 
 
+def bloco_telas(ramo: str) -> str:
+    """As outras telas do ramo, em miniatura. O toque abre a tela inteira; no celular a miniatura mostra só o começo dela,
+    maior, porque a tela de computador inteira não se lê em 340 pontos."""
+    telas = "\n".join(
+        f'<figure class="mini"><a href="/app/{img}" target="_blank" rel="noopener" title="Abrir a tela inteira">'
+        f'<img src="/app/{img}" alt="{e(alt)}" width="{larg}" height="{alt_px}" loading="lazy"></a>'
+        f"<figcaption><h3>{e(titulo)}</h3><p>{e(texto)}</p></figcaption></figure>"
+        for img, alt, titulo, texto in TELAS[ramo]
+        for larg, alt_px in [TELA_TAM if img != "tela-clinica-agenda.webp" else (960, 597)]
+    )
+    return f"""<section id="telas"><h2>Mais telas por dentro</h2>
+<p class="dim">Toque numa tela para ver inteira. São do sistema, com empresa e pessoas inventadas.</p>
+<div class="minis">
+{telas}
+</div></section>"""
+
+
+def bloco_whatsapp(ramo: str, para: str, conversa: str) -> str:
+    """Embaixo da página: a conversa como o cliente vê no celular e a mesma casa vista por quem atende."""
+    app = ""
+    if ramo in APP_RAMOS:
+        fones = "\n".join(
+            f'<figure><img src="/app/{img}" alt="{e(alt)}" width="560" height="1212" loading="lazy"><figcaption>{e(leg)}</figcaption></figure>'
+            for img, alt, leg in APP_TELAS
+        )
+        app = f"""
+<h3 class="no-app">E no celular da sua equipe</h3>
+<div class="fones">
+{fones}
+</div>"""
+    return f"""<section id="whatsapp"><h2>No WhatsApp, funciona assim</h2>
+<div class="zap">
+<div class="aparelho">
+{conversa}
+</div>
+<figure class="mini conversa"><a href="/app/zap-{ramo}.webp" target="_blank" rel="noopener" title="Abrir a tela inteira"><img src="/app/zap-{ramo}.webp" alt="Tela de atendimento do Zaq para {e(para)}: a lista de conversas, a conversa aberta e a resposta sugerida pela IA" width="{TELA_TAM[0]}" height="{TELA_TAM[1]}" loading="lazy"></a>
+<figcaption><h3>E é isto que a sua equipe vê</h3><p>Todas as conversas num lugar só. Ao lado, a IA sugere a resposta, resume a conversa e diz o que a pessoa quer.</p></figcaption></figure>
+</div>{app}</section>"""
+
+
 def bloco_numeros() -> str:
     nums, nota = ler_numeros_da_home()
     cartoes = "\n".join(f"<div><b>{sem_tags(v)}</b><span>{sem_tags(l)}</span></div>" for v, l in nums)
@@ -683,7 +848,7 @@ def pagina(*, slug, titulo, descricao, eyebrow, h1, abertura, corpo, perguntas, 
 """
 
 
-def pagina_ramo(r: dict, home: dict) -> str:
+def pagina_ramo(r: dict, home: dict, conversas: dict[str, str]) -> str:
     dados = home[r["id"]]
     clinica = r["id"] == "clinica"
     para = r.get("para") or r["nome"].lower()
@@ -695,14 +860,16 @@ def pagina_ramo(r: dict, home: dict) -> str:
 </ul>
 <figure><img src="{e(dados["img"])}" alt="{e(dados["img_alt"])}" width="{dados["img_tam"][0]}" height="{dados["img_tam"][1]}" loading="lazy"><figcaption>{e(dados["img_alt"])}</figcaption></figure>
 </section>
+{bloco_telas(r["id"])}
 {bloco_rotina() if clinica else bloco_perto(r["id"]) + chr(10) + bloco_ia()}
 {bloco_troca(r["id"])}
 {bloco_numeros()}
+{bloco_whatsapp(r["id"], para, conversas[r["id"]])}
 {bloco_ramos(exceto=r["id"])}"""
-    proprio = {}
+    proprio = {"css_extra": CSS_RAMO}
     if clinica:
         corpo = f"{bloco_perto(r['id'])}\n{corpo}"
-        proprio = {"css_extra": CSS_CLINICA, "ao_lado": conversa_clinica(), "fecho": CLINICA["fecho"], "no_fim": script_anuncio()}
+        proprio = {"css_extra": CSS_RAMO + CSS_CLINICA, "ao_lado": conversa_clinica(), "fecho": CLINICA["fecho"], "no_fim": script_anuncio()}
     return pagina(
         slug=r["slug"], titulo=r["titulo"], descricao=r["descricao"], eyebrow=f"Zaq para {para}",
         h1=r["h1"], abertura=r["abertura"], corpo=corpo, perguntas=r["perguntas"] + PERGUNTAS_GERAIS,
@@ -793,15 +960,16 @@ Preço sob orçamento (setup mais mensalidade), sem plano de prateleira. Contato
 
 def main() -> None:
     home = ler_ramos_da_home()
+    conversas = ler_conversas_da_home()
     faltando = {r["id"] for r in RAMOS} - set(home)
     if faltando:
         raise SystemExit(f"ramos sem bloco na home: {sorted(faltando)}")
-    sem_texto = [r["id"] for r in RAMOS if r["id"] not in PERTO or r["id"] not in TROCA]
+    sem_texto = [r["id"] for r in RAMOS if r["id"] not in PERTO or r["id"] not in TROCA or r["id"] not in TELAS]
     if sem_texto:
-        raise SystemExit(f"ramos sem acompanhamento (PERTO) ou troca de sistema (TROCA): {sem_texto}")
+        raise SystemExit(f"ramos sem acompanhamento (PERTO), troca de sistema (TROCA) ou telas (TELAS): {sem_texto}")
     gerados = []
     for r in RAMOS:
-        (RAIZ / f"{r['slug']}.html").write_text(pagina_ramo(r, home), encoding="utf-8")
+        (RAIZ / f"{r['slug']}.html").write_text(pagina_ramo(r, home, conversas), encoding="utf-8")
         gerados.append(r["slug"])
     (RAIZ / f"{PAGINA_IA['slug']}.html").write_text(pagina_ia(), encoding="utf-8")
     (RAIZ / f"{PAGINA_TERESINA['slug']}.html").write_text(pagina_teresina(), encoding="utf-8")
