@@ -88,10 +88,11 @@
 <main><div class="wrap">
   <div class="ramos" id="ramos" role="group" aria-label="Filtrar por ramo">
     <button type="button" data-ramo="" aria-pressed="true">Todos</button>
-    <button type="button" data-ramo="clinica" aria-pressed="false">Clínica</button>
+    <button type="button" data-ramo="clinica" aria-pressed="false">Clínica e hospital</button>
     <button type="button" data-ramo="eventos" aria-pressed="false">Eventos</button>
     <button type="button" data-ramo="loja" aria-pressed="false">Loja</button>
     <button type="button" data-ramo="construcao" aria-pressed="false">Construção</button>
+    <button type="button" data-ramo="prefeitura" aria-pressed="false">Venda para prefeitura</button>
     <button type="button" data-ramo="seguros" aria-pressed="false">Seguros</button>
     <button type="button" data-ramo="servico" aria-pressed="false">Serviços</button>
   </div>
@@ -136,13 +137,18 @@
     estandes:'stands', app_estandes:'stands', orcamento_evento_app:'eventos', resgate_eventos:'eventos',
     canal_proprio:'WhatsApp próprio', empresa:'empresa', meta_conectada:'anúncios', aba_anuncios:'anúncios',
     mais_de_um_chip:'mais de um chip', visita_da_ia:'IA no atendimento', resgate_ligado:'resgate da IA', resgate_ativo:'resgate da IA',
-    esteira_ligada:'esteira', funil_atendimento:'funil', comissao_faixas:'comissão', inter_pix:'Banco Inter', assistente_atendente:'comunicação'
+    esteira_ligada:'esteira', funil_atendimento:'funil', comissao_faixas:'comissão', inter_pix:'Banco Inter', assistente_atendente:'comunicação',
+    hospital:'hospital', unidades:'policlínica', convenio:'convênio', plano_saude:'convênio', atende_fora:'clínica', caixa_conferente:'caixa',
+    licitacoes:'contratos públicos', lojas:'lojas', studio_falado:'Studio', raio_x_grupo:'Studio', comunicacao_funil:'comunicação',
+    whatsapp_twilio:'WhatsApp oficial', agente_whatsapp:'IA no atendimento', agente_aprende:'IA no atendimento', conta_dividida:'anúncios',
+    equipe_grupo:'equipe', equipe_zap:'equipe', equipe_manual:'equipe'
   };
   // Qual botão mostra cada público. O que não está aqui é geral: aparece em todo filtro.
   var FILTRO = {
-    clinica:['clinica'],
+    clinica:['clinica','hospital','unidades','convenio','plano_saude','atende_fora','caixa_conferente'],
+    prefeitura:['licitacoes'],
     eventos:['eventos','estandes','app_estandes','orcamento_evento_app','resgate_eventos'],
-    loja:['produto','perfil_produto','led','otica','suplementos'],
+    loja:['produto','perfil_produto','led','otica','suplementos','lojas'],
     construcao:['construcao'],
     seguros:['seguros'],
     servico:['servico','recorrente','seguros','eventos','clinica']
