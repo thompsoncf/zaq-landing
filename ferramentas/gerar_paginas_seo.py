@@ -9,7 +9,7 @@ Uso (na raiz do repositório):
     python3 ferramentas/gerar_paginas_seo.py
 
 Regra do conteúdo: nada aqui pode prometer o que a home não diz. Número só com
-data (o da home é de 29/10/2026); nome de cliente, nunca.
+data (o da home é de 27/12/2026); nome de cliente, nunca.
 
 A página de clínica é a do anúncio do Google e tem conteúdo próprio (CLINICA): o que
 ela diz do sistema foi conferido no Guia do Zaq. Quem chega pelo anúncio fala com a IA
@@ -50,20 +50,40 @@ RAMOS = [
             ("O Zaq tem prontuário?", "Tem: prontuário com evolução assinada, fotos e documentos, ao lado da fila de atendimento do profissional."),
             ("A IA vai falar com o paciente no lugar da recepção?", "Só como você quiser: fora do horário da recepção ou o tempo todo. Quando alguém da equipe responde, a IA para naquela conversa."),
             ("Quem vê os dados dos pacientes?", "Cada pessoa da equipe entra com o próprio acesso e vê só o que o perfil dela permite."),
+            ("Serve para a minha especialidade?", "Agenda, WhatsApp, caixa e repasse servem para qualquer uma. O prontuário tem modelo para dermatologia, cardiologia, ortopedia, ginecologia, pediatria, oftalmologia, psicologia, fisioterapia dermatofuncional e outras, além do texto livre."),
+        ],
+    },
+    {
+        "id": "policlinica",
+        "slug": "sistema-para-policlinica",
+        "nome": "Policlínica",
+        "titulo": "Sistema para policlínica e clínica multidisciplinar com IA | Zaq",
+        "h1": "Sistema para policlínica, com todas as especialidades juntas",
+        "descricao": "Para policlínica e clínica multidisciplinar: agenda de todas as especialidades, uma ou mais unidades, guias e sessões do convênio, prontuário, caixa, repasse e IA no WhatsApp.",
+        "abertura": "Vários profissionais, vários planos e às vezes mais de uma unidade. O Zaq junta a agenda, as guias do convênio, o prontuário, o caixa e o WhatsApp, e a nossa equipe treina a sua e acompanha de perto.",
+        "msg": "Oi! Tenho uma policlínica e quero um orçamento do Zaq",
+        "perguntas": [
+            ("Funciona com mais de uma unidade?", "Funciona. As unidades ficam na mesma conta, cada uma pode ter o seu número de WhatsApp, e os números aparecem separados por unidade."),
+            ("Controla as sessões que o convênio autorizou?", "Controla: mostra quantas sessões restam na guia, avisa a guia repetida e aponta o que falta antes de mandar o lote ao plano."),
+            ("Cada especialidade tem o seu prontuário?", "Tem modelo para cardiologia, ortopedia, ginecologia, pediatria, psicologia, fonoaudiologia e outras, além do texto livre."),
+            ("Quem vê os dados dos pacientes?", "Cada pessoa da equipe entra com o próprio acesso e vê só o que o perfil dela permite."),
         ],
     },
     {
         "id": "hospital",
         "slug": "sistema-para-hospital",
         "nome": "Hospital",
-        "titulo": "Sistema para hospital e centro de diagnóstico com IA | Zaq",
-        "h1": "Sistema para hospital, com a palavra e o caminho do hospital",
-        "descricao": "Para hospital-dia, centro de diagnóstico, maternidade e pronto atendimento: consultas, exames, cirurgias e procedimentos separados, funil próprio, chamada na TV com voz, prontuário e caixa.",
-        "abertura": "Hospital-dia, centro de diagnóstico, maternidade e pronto atendimento usam as mesmas telas da clínica, mas com consultas, exames, cirurgias e procedimentos separados, funil próprio e chamada na TV da recepção com voz.",
+        "titulo": "Sistema para hospital: leitos, centro cirúrgico e recepção | Zaq",
+        "h1": "Sistema para hospital, da recepção à alta",
+        "descricao": "Para hospital-dia, centro de diagnóstico, maternidade e pronto atendimento: quadro de leitos, centro cirúrgico, farmácia por posto, conta do atendimento, laudos, prontuário e IA no WhatsApp.",
+        "abertura": "A recepção, a enfermagem, o centro cirúrgico e o caixa trabalham no mesmo sistema. O Zaq mostra quem está em cada leito, organiza a cirurgia e soma a conta do paciente até a alta.",
         "msg": "Oi! Falo por um hospital e quero um orçamento do Zaq",
         "perguntas": [
             ("Separa consulta, exame e cirurgia?", "Separa. Consultas, exames, testes, cirurgias e procedimentos ficam no catálogo e nos relatórios, cada grupo com o seu número."),
             ("Como fica o paciente que faltou?", "O funil do hospital tem a etapa “faltou e não remarcou” e a mensagem de voltar a chamar."),
+            ("Como fecha a conta do paciente internado?", "As diárias, o que a enfermagem lançou e a cirurgia entram na conta do atendimento. Na alta, o que há para receber vai para a fila do caixa."),
+            ("Organiza o centro cirúrgico?", "Organiza: o mapa mostra cada sala por horário, e o orçamento da cirurgia pode ser por pacote ou por locação de sala."),
+            ("O laudo sai pelo Zaq?", "Sai. O técnico prepara o texto, o médico confere e conclui, com assinatura digital ou impresso para assinar, e a recepção acompanha a entrega."),
         ],
     },
     {
@@ -72,7 +92,7 @@ RAMOS = [
         "nome": "Eventos e festas",
         "titulo": "Sistema para buffet e espaço de festas com IA no WhatsApp | Zaq",
         "h1": "Sistema para buffet e eventos, do primeiro oi ao pós-festa",
-        "descricao": "Para buffet, espaço de festas, cerimonial e decoração: a data e os convidados lidos na conversa do WhatsApp, aviso de data ocupada, proposta por link, contrato e sinal via Pix.",
+        "descricao": "Para buffet infantil e adulto, espaço de festas, cerimonial e decoração: a data e os convidados lidos na conversa do WhatsApp, aviso de data ocupada, proposta por link, contrato e sinal via Pix.",
         "abertura": "Buffet, espaço de festas, cerimonial e decoração: o Zaq lê a data, o tipo e os convidados na própria conversa do WhatsApp, avisa quando duas festas caem no mesmo dia e leva o lead da visita ao contrato com sinal via Pix.",
         "msg": "Oi! Trabalho com eventos e quero um orçamento do Zaq",
         "perguntas": [
@@ -100,7 +120,7 @@ RAMOS = [
         "nome": "Iluminação e LED",
         "titulo": "Sistema para loja de iluminação e LED com IA | Zaq",
         "h1": "Sistema para loja de iluminação e LED, do balcão à obra",
-        "descricao": "Para loja de iluminação, distribuidor de LED e projetos luminotécnicos: catálogo com ficha técnica, orçamento com aceite no celular, estoque por endereço, expedição e acompanhamento da obra.",
+        "descricao": "Para loja de iluminação, distribuidora de material elétrico e LED e projetos luminotécnicos: catálogo com ficha técnica, orçamento com aceite no celular, estoque por endereço, expedição e acompanhamento da obra.",
         "abertura": "Loja de iluminação, distribuidor de LED e projetos luminotécnicos: catálogo com ficha técnica, orçamento com aceite no celular, estoque por endereço, expedição e a sala do projeto para acompanhar a obra do cliente.",
         "msg": "Oi! Tenho uma loja de iluminação e LED e quero um orçamento do Zaq",
         "perguntas": [
@@ -112,7 +132,7 @@ RAMOS = [
         "id": "otica",
         "slug": "sistema-para-otica",
         "nome": "Ótica",
-        "titulo": "Sistema para ótica com WhatsApp e IA | Zaq",
+        "titulo": "Sistema de gestão para ótica, com WhatsApp e IA | Zaq",
         "h1": "Sistema para ótica: receita, laboratório e entrega num lugar só",
         "descricao": "Para ótica de rua e rede com várias lojas: ordem de serviço com a receita, aviso de óculos prontos no WhatsApp, central que distribui o cliente e boletim de cada loja.",
         "abertura": "Ótica de rua ou rede com central e várias lojas: ordem de serviço com o grau da receita, mensagens que saem sozinhas quando os óculos ficam prontos e um boletim de cada loja.",
@@ -151,24 +171,43 @@ RAMOS = [
         ],
     },
     {
+        "id": "prefeitura",
+        "slug": "sistema-para-fornecedor-de-prefeitura",
+        "nome": "Venda para prefeitura",
+        "para": "quem vende para prefeitura",
+        "titulo": "Sistema para fornecedor de prefeitura: contratos e atas | Zaq",
+        "h1": "Sistema para quem vende para prefeitura",
+        "descricao": "Para distribuidora e fornecedor de órgão público: saldo do contrato e da ata item por item, pedidos por secretaria, compras, estoque, entregas, notas e o que falta receber.",
+        "abertura": "O contrato foi assinado, e agora vêm os pedidos de cada secretaria. O Zaq controla o saldo de cada item, a separação, a entrega, a nota e o que cada prefeitura ainda deve.",
+        "msg": "Oi! Vendo para prefeitura e quero um orçamento do Zaq",
+        "perguntas": [
+            ("O Zaq procura ou disputa licitação por mim?", "Não. Ele começa quando o contrato ou a ata está assinado, e cuida do saldo, dos pedidos, das entregas, das notas e do que falta receber."),
+            ("Preciso digitar o contrato inteiro?", "Não. O Zaq lê o PDF do contrato, da ata ou do aditivo e monta os itens, os preços e a vigência. Você confere antes de gravar."),
+            ("E se a prefeitura pedir mais do que o saldo?", "O pedido é conferido com o saldo de cada item. O que passa do contrato aparece na conferência, antes de separar a mercadoria."),
+            ("A nota do meu sistema fiscal entra no saldo?", "Entra pelo XML, uma ou várias de uma vez. Você confere e o saldo do contrato é atualizado."),
+        ],
+    },
+    {
         "id": "obras",
         "slug": "sistema-para-construtora",
         "nome": "Construção e reforma",
-        "titulo": "Sistema para construtora e obras, com app do mestre | Zaq",
-        "h1": "Sistema para construtora: o canteiro no celular do mestre",
-        "descricao": "Para construtora, loteamento, reforma e engenharia: app do mestre pelo WhatsApp sem senha, nota que vira material contado, mapa 3D das casas e suprimentos com cotação e pedido.",
-        "abertura": "Construtora, loteamento, reforma e engenharia: o mestre registra a etapa pelo WhatsApp, sem senha; a nota vira material contado e o mapa 3D mostra cada casa crescendo e qual gasta acima das irmãs.",
+        "titulo": "Sistema para construtora: orçamento, diário de obra e medição | Zaq",
+        "h1": "Sistema para construtora, do projeto à medição",
+        "descricao": "Para construtora, reforma, loteamento e engenharia: orçamento a partir das pranchas, cronograma, teto de gastos por etapa, diário de obra pelo celular, medição com fotos e material contado.",
+        "abertura": "O Zaq lê as pranchas do projeto e ajuda a montar o orçamento. Depois acompanha a obra: cronograma, gasto de cada etapa, diário pelo celular e a medição do mês, com as fotos, para o cliente.",
         "msg": "Oi! Trabalho com construção e quero um orçamento do Zaq",
         "perguntas": [
             ("O mestre de obras precisa de senha?", "Não. O app do mestre entra pelo WhatsApp: foto da etapa, etapa feita e material usado, sem nenhum valor na tela dele."),
             ("Controla o material da obra?", "Controla: a nota vira material contado, a baixa é registrada por casa e o almoxarifado avisa o mínimo."),
+            ("Tem diário de obra?", "Tem. O engenheiro registra o andamento pelo app, com foto, e fecha o diário do dia. O que o coordenador aprova entra na medição do mês."),
+            ("O orçamento sai sozinho do projeto?", "Não sozinho. O Zaq lê as pranchas em PDF e levanta o que está escrito nelas; você confere, mede o que falta e decide os preços."),
         ],
     },
     {
         "id": "seguros",
         "slug": "sistema-para-corretora-de-seguros",
         "nome": "Corretora de seguros",
-        "titulo": "Sistema para corretora de seguros com IA no WhatsApp | Zaq",
+        "titulo": "CRM e sistema para corretora de seguros, com IA | Zaq",
         "h1": "Sistema para corretora de seguros que avisa a renovação",
         "descricao": "Para corretora de auto, frota, vida, residencial, empresarial e saúde: aviso de renovação 60, 30 e 15 dias antes, funil de cotação, comissão a receber da seguradora e IA no primeiro contato.",
         "abertura": "Auto, frota, vida, residencial, empresarial e saúde: carteira de apólices que avisa o corretor antes do fim da vigência, funil de cotação e um financeiro que entende que a comissão vem da seguradora.",
@@ -194,6 +233,44 @@ RAMOS = [
     },
 ]
 
+# O acompanhamento de perto, em toda página: (ajusta o Zaq a quem, o que a gente entende, quem aprende, para a sua o quê).
+PERTO = {
+    "": ("à sua empresa", "Entende como vocês vendem, atendem e cobram, e deixa as telas, as etapas e as regras do seu jeito.", "Cada pessoa aprende a parte dela, com a empresa funcionando.", "empresa"),
+    "clinica": ("à clínica", "Entende como vocês atendem, cobram e pagam os profissionais, e deixa a agenda, as telas e as regras do seu jeito.", "Recepção, profissionais e gestão aprendem cada um a sua parte, com a clínica funcionando.", "clínica"),
+    "policlinica": ("à policlínica", "Entende as especialidades, os planos e as unidades, e deixa a agenda, as guias e os repasses do seu jeito.", "Recepção, faturamento, profissionais e gestão aprendem cada um a sua parte, com a policlínica funcionando.", "policlínica"),
+    "hospital": ("ao hospital", "Entende o caminho do paciente, da recepção à alta, e deixa os leitos, as salas, os preços e as regras do seu jeito.", "Recepção, enfermagem, médicos e gestão aprendem cada um a sua parte, com o hospital funcionando.", "hospital"),
+    "eventos": ("ao seu espaço", "Entende os seus pacotes, as visitas e o contrato, e deixa o funil, a agenda e a proposta do seu jeito.", "Quem vende, quem recebe a visita e quem cuida do dinheiro aprendem cada um a sua parte.", "empresa"),
+    "estandes": ("à sua feira", "Entende os tamanhos, os preços e as regras de reserva, e deixa o mapa, o funil e o contrato do seu jeito.", "Vendedores e gestão aprendem cada um a sua parte, antes de a edição abrir.", "feira"),
+    "led": ("à sua loja", "Entende como vocês orçam, dão desconto e entregam, e deixa o catálogo, as listas de preço e o estoque do seu jeito.", "Balcão, vendas, estoque e gestão aprendem cada um a sua parte, com a loja funcionando.", "loja"),
+    "otica": ("à sua ótica", "Entende como vocês vendem, mandam para o laboratório e entregam, e deixa a ordem de serviço e os avisos do seu jeito.", "Atendimento, vendedores e gestão aprendem cada um a sua parte, com a loja funcionando.", "ótica"),
+    "suplementos": ("à sua loja", "Entende o que você revende e o que sai da cozinha, e deixa os produtos, as fichas técnicas e o caixa do seu jeito.", "Balcão, cozinha e gestão aprendem cada um a sua parte, com a loja funcionando.", "loja"),
+    "hortifruti": ("à sua semana", "Entende os dias de pedido, de compra e de entrega, e deixa os produtos, as cestas e as rotas do seu jeito.", "Quem vende, quem compra e quem entrega aprendem cada um a sua parte.", "empresa"),
+    "prefeitura": ("à sua distribuidora", "Entende os contratos, as secretarias e o caminho do pedido, e deixa a aprovação, o estoque e o faturamento do seu jeito.", "Comercial, compras, depósito e financeiro aprendem cada um a sua parte, com os pedidos andando.", "distribuidora"),
+    "obras": ("à sua construtora", "Entende como vocês orçam, compram e medem, e deixa as etapas, os tetos e os relatórios do seu jeito.", "Escritório, engenheiro, mestre e almoxarifado aprendem cada um a sua parte, com a obra andando.", "construtora"),
+    "seguros": ("à sua corretora", "Entende os seus ramos, as seguradoras e as comissões, e deixa o funil, os avisos e o financeiro do seu jeito.", "Corretores e gestão aprendem cada um a sua parte, com a carteira rodando.", "corretora"),
+    "servicos": ("à sua empresa", "Entende os seus serviços, a proposta e o contrato, e deixa o funil, a agenda e a cobrança do seu jeito.", "Quem vende, quem entrega e quem cobra aprendem cada um a sua parte.", "empresa"),
+}
+
+CONTATOS = "Contatos dos clientes, por planilha"
+CONTRATO = "O texto do contrato da sua empresa"
+FINANCEIRO = "O financeiro antigo: ele fica no sistema de hoje, e o caixa começa novo no Zaq"
+# (o que costuma vir, o que não vem). Só o que o Zaq já importa hoje; conferido em 27/12/2026.
+TROCA = {
+    "clinica": (["Cadastro dos pacientes e convênios", "Prontuário, com as fotos", "Agenda e histórico de atendimentos", "Receitas, atestados e outros documentos"], [FINANCEIRO]),
+    "policlinica": (["Cadastro dos pacientes e convênios", "Profissionais e procedimentos", "Agenda e histórico de atendimentos"], [FINANCEIRO]),
+    "hospital": (["Cadastro dos pacientes e convênios", "O número da ficha que o paciente já tem", "Agenda e histórico de atendimentos"], [FINANCEIRO]),
+    "eventos": ([CONTATOS, CONTRATO], [FINANCEIRO]),
+    "estandes": (["Contatos dos lojistas, por planilha", CONTRATO], [FINANCEIRO]),
+    "led": (["Catálogo, com marca, código e foto", "Estoque, com o endereço de cada produto", "Cadastro dos clientes"], ["Pedidos e orçamentos em aberto: eles terminam no sistema de hoje", FINANCEIRO]),
+    "otica": ([CONTATOS], [FINANCEIRO]),
+    "suplementos": (["Produtos, preços e estoque, por planilha"], [FINANCEIRO]),
+    "hortifruti": (["Produtos, preços e estoque, por planilha"], [FINANCEIRO]),
+    "prefeitura": (["Contratos, atas e aditivos, lidos do PDF", "Produtos e estoque, por planilha", "Notas já emitidas, pelo XML"], [FINANCEIRO]),
+    "obras": (["As planilhas dos seus orçamentos antigos", "Projetos e documentos da obra", CONTATOS], [FINANCEIRO]),
+    "seguros": (["Apólices em PDF, lidas pelo Zaq para você conferir", CONTATOS], [FINANCEIRO]),
+    "servicos": ([CONTATOS, CONTRATO], [FINANCEIRO]),
+}
+
 # Só da página de clínica. Cada frase sobre o sistema foi conferida no Guia do Zaq em 27/12/2026.
 CLINICA = {
     "conversa": [  # (quem fala, texto, hora)
@@ -202,19 +279,12 @@ CLINICA = {
         ("paciente", "Quinta às 9h", "22:05"),
         ("zaq", "Prontinho! Consulta marcada, quinta, às 9h. Na véspera eu te lembro por aqui.", "22:06"),
     ],
-    "perto": [
-        ("Antes de começar", "A gente ajusta o Zaq à clínica", "Entende como vocês atendem, cobram e pagam os profissionais, e deixa a agenda, as telas e as regras do seu jeito."),
-        ("Na virada", "Traz os dados e treina a equipe", "Recepção, profissionais e gestão aprendem cada um a sua parte, com a clínica funcionando."),
-        ("No dia a dia", "Acompanha e continua ajustando", "Travou, a sua equipe chama e fala com gente. Faltou alguma coisa para a sua clínica, a gente avalia e constrói."),
-    ],
     "rotina": [  # (imagem, largura, altura, o que a tela mostra, título, texto)
         ("clinica-vaga.webp", 760, 709, "Tela Vagas liberadas: um horário que abriu e os pacientes que cabem nele", "Cancelou? O Zaq chama outro paciente", "Ele mostra quem cabe no horário, a recepção aprova e o convite sai no WhatsApp. A vaga fica com quem responder primeiro."),
         ("clinica-prontuario.webp", 760, 766, "Tela do prontuário com o rascunho escrito pela IA para o profissional revisar", "A IA escreve o rascunho do prontuário", "Com o OK do paciente, ela escuta a consulta e escreve. O profissional revisa, corrige e assina. O áudio não fica guardado."),
         ("clinica-pacotes.webp", 760, 723, "Tela Pacotes: as sessões usadas de cada paciente e o botão de marcar a próxima", "Ninguém some no meio do pacote", "Cada atendimento finalizado desconta uma sessão, e uma tela mostra quem já pode marcar a próxima."),
         ("clinica-repasse.webp", 760, 685, "Tela Repasse do mês: quanto cada profissional tem a receber", "O repasse se calcula sozinho", "Você define a regra de cada procedimento uma vez. Cada profissional vê só o dele, e no fim do mês você gera a conta a pagar num toque."),
     ],
-    "vem": ["Cadastro dos pacientes e convênios", "Prontuário, com as fotos", "Agenda e histórico de atendimentos", "Receitas, atestados e outros documentos"],
-    "nao_vem": ["O financeiro antigo: ele fica no sistema de hoje, e o caixa começa novo no Zaq"],
     "fecho": ("Veja o Zaq com a rotina da sua clínica.", "Mande uma mensagem no WhatsApp. A gente mostra o Zaq pela internet, e o orçamento vai por escrito."),
     "anuncio": {
         "msg": "Oi! Vi o Zaq no Google e quero uma demonstração para a minha clínica.",
@@ -228,24 +298,30 @@ IA_ITENS = [
     ("Resgata o lead que esfriou", "O Resgate da IA volta a chamar quem parou de responder, com três toques e um supervisor acompanhando."),
     ("Ajuda quem atende", "Ao lado de cada conversa, resposta sugerida, resumo e próximo passo."),
     ("Move o funil sozinha", "O card lê a conversa e anda sozinho quando o cliente responde ao preço."),
+    ("Aprende com as dúvidas", "O que ela não soube responder aparece numa lista, com a resposta sugerida. Você aceita ou corrige, e ela passa a usar."),
     ("Liga a venda ao anúncio", "Cada lead chega ligado ao anúncio que o trouxe, cada anúncio recebe nota pelo que aconteceu depois do clique, e o Zaq devolve para a Meta quem comprou de verdade."),
     ("Faz o vídeo do lançamento", "No Studio, a peça e o vídeo vertical para Reels com IA, publicados no Instagram e no Facebook. A Marca diz o que a IA pode e não pode falar da sua empresa."),
 ]
 
 PERGUNTAS_GERAIS = [
+    ("Vocês treinam a minha equipe?", "Treinamos. A nossa equipe ajusta o Zaq, ensina cada pessoa a parte dela e continua acompanhando depois. E se faltar alguma coisa para a sua empresa, a gente avalia e constrói."),
     ("Quanto custa o Zaq?", "Não existe plano de prateleira. Você conta o que precisa pelo WhatsApp e recebe um valor para o seu caso, com o que entra e o que fica de fora, por escrito, no modelo de setup mais mensalidade."),
     ("Preciso estar em Teresina para usar?", "Não. O Zaq é feito em Teresina (PI), mas funciona pela internet, no painel e no WhatsApp, para empresa de qualquer cidade."),
 ]
 
 PAGINA_IA = {
     "slug": "ia-no-whatsapp-para-empresas",
-    "titulo": "Ferramenta de IA no WhatsApp para empresas | Zaq",
-    "h1": "IA no WhatsApp para empresas: atende, qualifica e marca",
-    "descricao": "O Zaq coloca IA no WhatsApp da sua empresa: atende o primeiro contato, qualifica, marca na agenda, resgata o lead que esfriou e liga cada venda ao anúncio. Feito em Teresina (PI) para todo o Brasil.",
-    "abertura": "Ferramenta de IA boa é a que trabalha onde o seu cliente já está. No Zaq, a IA atende no WhatsApp da sua empresa, conversa com as palavras do seu ramo e entrega o cliente pronto para o vendedor, com tudo registrado no funil.",
+    "titulo": "Agente de IA para WhatsApp: atende, qualifica e marca | Zaq",
+    "h1": "Agente de IA para WhatsApp que atende, qualifica e marca",
+    "descricao": "Agente de IA para WhatsApp com CRM junto: atende o primeiro contato, tira dúvidas, qualifica, marca na agenda e passa para o vendedor. Para empresas de todo o Brasil, com equipe que acompanha de perto.",
+    "abertura": "O agente de IA do Zaq atende no WhatsApp da sua empresa, com as palavras do seu ramo. Ele entende o que a pessoa quer, marca na agenda e entrega o cliente pronto para o vendedor, com tudo registrado no CRM.",
     "perguntas": [
+        ("O que é um agente de IA para WhatsApp?", "É uma inteligência artificial que conversa com o cliente no WhatsApp da empresa. Ela entende o que a pessoa escreveu, responde com as informações da sua empresa e faz a próxima tarefa, como marcar um horário ou chamar o vendedor."),
+        ("Qual é a diferença para um chatbot comum?", "O chatbot de menu pede para digitar 1, 2 ou 3. O agente do Zaq lê a mensagem do jeito que a pessoa escreve, consulta a agenda e a base da sua empresa e passa para uma pessoa quando não sabe."),
+        ("O Zaq também é um CRM com WhatsApp?", "É. A conversa, o cartão do cliente no funil, a agenda, a proposta e o financeiro ficam no mesmo sistema."),
         ("A IA substitui o atendente?", "Não. Ela faz o primeiro contato, qualifica e passa para o vendedor certo; quem atende ganha resposta sugerida, resumo e próximo passo ao lado de cada conversa."),
         ("A IA responde fora do horário?", "Responde, e o lead que esfriou volta pelo Resgate da IA, com três toques e um supervisor acompanhando."),
+        ("Quem ensina a IA sobre a minha empresa?", "A nossa equipe monta a base com você, e depois ela aprende com as dúvidas que aparecem. Quem decide o que ela pode dizer é a sua empresa."),
     ],
 }
 
@@ -253,7 +329,7 @@ PAGINA_TERESINA = {
     "slug": "ia-para-empresas-em-teresina",
     "titulo": "IA para empresas em Teresina (PI): WhatsApp, vendas e gestão | Zaq",
     "h1": "IA para empresas em Teresina, feita em Teresina",
-    "descricao": "O Zaq é um sistema com IA no WhatsApp feito em Teresina, Piauí: atendimento, funil de vendas, agenda e financeiro com as palavras do seu ramo. Clínica, ótica, buffet, construção, seguros e mais.",
+    "descricao": "O Zaq é um sistema com IA no WhatsApp feito em Teresina, Piauí: atendimento, funil de vendas, agenda e financeiro com as palavras do seu ramo. Clínica, hospital, ótica, buffet, construção, seguros e mais, com equipe que acompanha de perto.",
     "abertura": "O Zaq nasceu em Teresina, no Piauí, para o comércio e os serviços que vivem do WhatsApp. A IA atende o primeiro contato da sua empresa, e o painel junta atendimento, vendas, agenda e financeiro com as palavras do seu ramo.",
     "perguntas": [
         ("O Zaq atende empresas fora de Teresina?", "Atende. O Zaq funciona pela internet, no painel e no WhatsApp, para empresa de qualquer cidade."),
@@ -273,7 +349,7 @@ def ler_ramos_da_home() -> dict[str, dict]:
         quem = re.search(r'<div class="quem">(.*?)</div>', bloco, re.S)
         frase = re.search(r'<p class="frase">(.*?)</p>', bloco, re.S)
         lista = re.search(r"<ul>(.*?)</ul>", bloco, re.S)
-        img = re.search(r'<img src="([^"]+)" alt="([^"]*)"', bloco)
+        img = re.search(r'<img src="([^"]+)" alt="([^"]*)" width="(\d+)" height="(\d+)"', bloco)
         if not (quem and frase and lista and img):
             raise SystemExit(f"ramo {m.group(1)}: a home mudou de formato; ajuste o gerador")
         itens = re.findall(r"<li>(.*?)</li>", lista.group(1), re.S)
@@ -283,6 +359,7 @@ def ler_ramos_da_home() -> dict[str, dict]:
             "itens": [i.strip() for i in itens],
             "img": img.group(1),
             "img_alt": img.group(2),
+            "img_tam": (img.group(3), img.group(4)),
         }
     return achados
 
@@ -351,6 +428,7 @@ figcaption{font-size:13px;color:var(--text-faint);margin-top:8px}
 .ia{display:grid;gap:12px;margin-top:14px}
 @media(min-width:680px){.ia{grid-template-columns:1fr 1fr}}
 .ia div{border:1px solid var(--neon-borda);background:var(--neon-fundo);border-radius:14px;padding:14px 16px}
+.ia div:last-child:nth-child(odd){grid-column:1/-1}
 .ia h3{margin-top:0}
 .ia p{color:var(--text-dim);font-size:.95rem;margin-top:6px}
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
@@ -364,6 +442,20 @@ details p{color:var(--text-dim)}
 .ramos{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .ramos a{font-size:.9rem;padding:8px 14px;border-radius:999px;border:1px solid var(--line);color:var(--text-dim);text-decoration:none}
 .ramos a:hover{border-color:var(--neon);color:var(--text)}
+.fases{list-style:none;display:grid;margin-top:20px}
+.fases li{border-top:1px solid var(--neon-borda);padding:18px 0}
+.fases .quando{color:var(--neon);font-size:.92rem;font-weight:600;margin:0}
+.fases h3{font-size:1.2rem;margin-top:5px}
+.fases .dim{margin-top:7px}
+.troca{display:grid;gap:26px;margin-top:8px}
+.troca h3{padding-bottom:10px;border-bottom:2px solid var(--neon)}
+.troca div+div h3{border-color:var(--text-faint)}
+.troca ul{list-style:none}
+.troca li{padding:11px 0;border-bottom:1px solid var(--line);color:var(--text-dim)}
+@media(min-width:760px){
+.fases{grid-template-columns:repeat(3,1fr);gap:30px}
+.troca{grid-template-columns:1.25fr .75fr;gap:48px}
+}
 .fecha{margin:40px 0 50px;border:1px solid var(--neon-borda);background:var(--neon-fundo);border-radius:18px;padding:24px}
 footer{border-top:1px solid var(--line);padding:30px 0;text-align:center}
 footer p{color:var(--text-faint);font-size:13px;margin-top:6px}
@@ -371,7 +463,7 @@ footer a{color:var(--text-dim)}
 a:focus-visible,summary:focus-visible{outline:2px solid var(--neon);outline-offset:3px}
 """
 
-# Só da página de clínica: as outras continuam com o CSS de sempre.
+# Só da página de clínica: a conversa ao lado do título, a rotina com as telas e a largura maior.
 CSS_CLINICA = """
 .wrap{max-width:1040px}
 .abre{display:grid;gap:34px;padding-bottom:18px}
@@ -387,26 +479,14 @@ CSS_CLINICA = """
 .marcou{position:absolute;right:0;bottom:0;left:28px;display:grid;grid-template-columns:auto 1fr;column-gap:15px;align-items:center;background:var(--text);color:#0A0F0C;border-radius:15px;padding:14px 16px}
 .marcou b{font-family:var(--display);font-weight:800;font-size:1.5rem;color:#0B6B45;grid-row:span 2}
 .marcou span{font-size:.88rem;color:#42534A}
-.fases{list-style:none;display:grid;margin-top:20px}
-.fases li{border-top:1px solid var(--neon-borda);padding:18px 0}
-.fases .quando{color:var(--neon);font-size:.92rem;font-weight:600;margin:0}
-.fases h3{font-size:1.2rem;margin-top:5px}
-.fases .dim{margin-top:7px}
 .rotina{display:grid;gap:34px;margin-top:20px}
 .rotina .tela{height:330px;overflow:hidden;border:1px solid var(--neon-borda);background:var(--neon-fundo);border-radius:16px;padding:18px 18px 0;margin:0}
 .rotina img{max-width:400px;margin:0 auto;border:0;border-radius:11px 11px 0 0}
 .rotina h3{font-size:1.2rem}
 .rotina .dim{margin-top:6px}
-.troca{display:grid;gap:26px;margin-top:8px}
-.troca h3{padding-bottom:10px;border-bottom:2px solid var(--neon)}
-.troca div+div h3{border-color:var(--text-faint)}
-.troca ul{list-style:none}
-.troca li{padding:11px 0;border-bottom:1px solid var(--line);color:var(--text-dim)}
 @media(min-width:760px){
 .abre{grid-template-columns:1.1fr .9fr;align-items:center;gap:52px}
-.fases{grid-template-columns:repeat(3,1fr);gap:30px}
 .rotina{grid-template-columns:1fr 1fr;gap:38px 28px}
-.troca{grid-template-columns:1.25fr .75fr;gap:48px}
 }
 """
 
@@ -456,7 +536,7 @@ def bloco_perguntas(perguntas) -> str:
 
 def bloco_ia() -> str:
     itens = "\n".join(f"<div><h3>{e(t)}</h3><p>{e(d)}</p></div>" for t, d in IA_ITENS)
-    return f'<section id="ia"><h2>Onde a IA trabalha por você</h2>\n<div class="ia">\n{itens}\n</div>\n<p class="dim">Mais detalhes em <a href="/{PAGINA_IA["slug"]}.html">IA no WhatsApp para empresas</a>.</p></section>'
+    return f'<section id="ia"><h2>Onde a IA trabalha por você</h2>\n<div class="ia">\n{itens}\n</div>\n<p class="dim">Mais detalhes em <a href="/{PAGINA_IA["slug"]}.html">agente de IA para WhatsApp</a>.</p></section>'
 
 
 def conversa_clinica() -> str:
@@ -472,9 +552,16 @@ def conversa_clinica() -> str:
 </div>"""
 
 
-def bloco_perto() -> str:
+def bloco_perto(ramo: str = "") -> str:
+    a_quem, entende, aprende, sua = PERTO[ramo]
+    artigo = "o seu" if sua == "hospital" else "a sua"
+    passos = [
+        ("Antes de começar", f"A gente ajusta o Zaq {a_quem}", entende),
+        ("Na virada", "Traz os dados e treina a equipe", aprende),
+        ("No dia a dia", "Acompanha e continua ajustando", f"Travou, a sua equipe chama e fala com gente. Faltou alguma coisa para {artigo} {sua}, a gente avalia e constrói."),
+    ]
     fases = "\n".join(
-        f'<li><p class="quando">{e(q)}</p><h3>{e(t)}</h3><p class="dim">{e(d)}</p></li>' for q, t, d in CLINICA["perto"]
+        f'<li><p class="quando">{e(q)}</p><h3>{e(t)}</h3><p class="dim">{e(d)}</p></li>' for q, t, d in passos
     )
     return f"""<section id="acompanhamento"><h2>Você não fica sozinho com o sistema</h2>
 <p class="dim">Sistema parado é dinheiro jogado fora. Por isso a nossa equipe fica junto até a sua usar o Zaq de verdade, e continua por perto depois.</p>
@@ -492,17 +579,19 @@ def bloco_rotina() -> str:
 <div class="rotina">
 {telas}
 </div>
-<p class="dim">E ao lado de cada conversa a IA sugere a resposta, resume e mostra o próximo passo. Mais detalhes em <a href="/{PAGINA_IA["slug"]}.html">IA no WhatsApp para empresas</a>. As telas são do sistema, com pacientes inventados.</p></section>"""
+<p class="dim">E ao lado de cada conversa a IA sugere a resposta, resume e mostra o próximo passo. Mais detalhes em <a href="/{PAGINA_IA["slug"]}.html">agente de IA para WhatsApp</a>. As telas são do sistema, com pacientes inventados.</p></section>"""
 
 
-def bloco_troca() -> str:
-    def itens(chave: str) -> str:
-        return "".join(f"<li>{e(i)}</li>" for i in CLINICA[chave])
+def bloco_troca(ramo: str) -> str:
+    def itens(lista: list[str]) -> str:
+        return "".join(f"<li>{e(i)}</li>" for i in lista)
+
+    vem, nao_vem = TROCA[ramo]
 
     return f"""<section id="troca"><h2>Já usa outro sistema? A gente ajuda a trazer</h2>
 <div class="troca">
-<div><h3>O que costuma vir</h3><ul>{itens("vem")}</ul></div>
-<div><h3>O que não vem</h3><ul>{itens("nao_vem")}</ul></div>
+<div><h3>O que costuma vir</h3><ul>{itens(vem)}</ul></div>
+<div><h3>O que não vem</h3><ul>{itens(nao_vem)}</ul></div>
 </div>
 <p class="dim">Depende do que o seu sistema deixa exportar. A gente confere isso antes de você decidir.</p></section>"""
 
@@ -588,7 +677,7 @@ def pagina(*, slug, titulo, descricao, eyebrow, h1, abertura, corpo, perguntas, 
 {bloco_perguntas(perguntas)}
 <div class="fecha"><h2>{e(fecho[0])}</h2><p class="dim">{e(fecho[1])}</p><a class="cta" href="{e(zap)}" target="_blank" rel="noopener">Falar no WhatsApp →</a></div>
 </div></main>
-<footer><div class="wrap"><p><b>Zaq</b> · sistema com IA no WhatsApp · feito em Teresina, Piauí 🇧🇷</p><p><a href="/">início</a> · <a href="/{PAGINA_IA["slug"]}.html">IA no WhatsApp</a> · <a href="/{PAGINA_TERESINA["slug"]}.html">Teresina</a> · <a href="/atualizacoes.html">o que mudou</a> · <a href="/seja-parceiro.html">seja parceiro</a> · <a href="https://app.zaq-ia.com/login">entrar</a></p></div></footer>
+<footer><div class="wrap"><p><b>Zaq</b> · sistema com IA no WhatsApp · feito em Teresina, Piauí 🇧🇷</p><p><a href="/">início</a> · <a href="/{PAGINA_IA["slug"]}.html">agente de IA para WhatsApp</a> · <a href="/{PAGINA_TERESINA["slug"]}.html">Teresina</a> · <a href="/atualizacoes.html">o que mudou</a> · <a href="/seja-parceiro.html">seja parceiro</a> · <a href="https://app.zaq-ia.com/login">entrar</a></p></div></footer>
 {no_fim}</body>
 </html>
 """
@@ -597,23 +686,25 @@ def pagina(*, slug, titulo, descricao, eyebrow, h1, abertura, corpo, perguntas, 
 def pagina_ramo(r: dict, home: dict) -> str:
     dados = home[r["id"]]
     clinica = r["id"] == "clinica"
+    para = r.get("para") or r["nome"].lower()
     itens = "\n".join(f"<li>{i}</li>" for i in dados["itens"])  # já é HTML revisado da home
-    corpo = f"""<section id="recursos"><h2>O que o Zaq faz para {e(r["nome"].lower())}</h2>
+    corpo = f"""<section id="recursos"><h2>O que o Zaq faz para {e(para)}</h2>
 <p class="dim">{e(sem_tags(dados["frase"]))} Para {e(sem_tags(dados["quem"]))}.</p>
 <ul class="lista">
 {itens}
 </ul>
-<figure><img src="{e(dados["img"])}" alt="{e(dados["img_alt"])}" width="960" height="597" loading="lazy"><figcaption>{e(dados["img_alt"])}</figcaption></figure>
+<figure><img src="{e(dados["img"])}" alt="{e(dados["img_alt"])}" width="{dados["img_tam"][0]}" height="{dados["img_tam"][1]}" loading="lazy"><figcaption>{e(dados["img_alt"])}</figcaption></figure>
 </section>
-{bloco_rotina() if clinica else bloco_ia()}
-{bloco_troca() + chr(10) if clinica else ""}{bloco_numeros()}
+{bloco_rotina() if clinica else bloco_perto(r["id"]) + chr(10) + bloco_ia()}
+{bloco_troca(r["id"])}
+{bloco_numeros()}
 {bloco_ramos(exceto=r["id"])}"""
     proprio = {}
     if clinica:
-        corpo = f"{bloco_perto()}\n{corpo}"
+        corpo = f"{bloco_perto(r['id'])}\n{corpo}"
         proprio = {"css_extra": CSS_CLINICA, "ao_lado": conversa_clinica(), "fecho": CLINICA["fecho"], "no_fim": script_anuncio()}
     return pagina(
-        slug=r["slug"], titulo=r["titulo"], descricao=r["descricao"], eyebrow=f"Zaq para {r['nome'].lower()}",
+        slug=r["slug"], titulo=r["titulo"], descricao=r["descricao"], eyebrow=f"Zaq para {para}",
         h1=r["h1"], abertura=r["abertura"], corpo=corpo, perguntas=r["perguntas"] + PERGUNTAS_GERAIS,
         msg=r["msg"], nome_trilha=r["nome"], **proprio,
     )
@@ -622,7 +713,7 @@ def pagina_ramo(r: dict, home: dict) -> str:
 def pagina_ia() -> str:
     p = PAGINA_IA
     itens = "\n".join(f"<li><b>{e(t)}.</b> {e(d)}</li>" for t, d in IA_ITENS)
-    corpo = f"""<section id="o-que-faz"><h2>O que a IA do Zaq faz</h2>
+    corpo = f"""<section id="o-que-faz"><h2>O que o agente de IA do Zaq faz</h2>
 <ul class="lista">
 {itens}
 </ul></section>
@@ -631,11 +722,12 @@ def pagina_ia() -> str:
 <div class="ramos">
 {chr(10).join(f'<a href="/{r["slug"]}.html">{e(r["nome"])}</a>' for r in RAMOS)}
 </div></section>
+{bloco_perto()}
 {bloco_numeros()}"""
     return pagina(
-        slug=p["slug"], titulo=p["titulo"], descricao=p["descricao"], eyebrow="Ferramenta de IA para empresas",
+        slug=p["slug"], titulo=p["titulo"], descricao=p["descricao"], eyebrow="Atendimento automático no WhatsApp",
         h1=p["h1"], abertura=p["abertura"], corpo=corpo, perguntas=p["perguntas"] + PERGUNTAS_GERAIS,
-        msg="Oi! Quero conhecer a IA do Zaq pra minha empresa", nome_trilha="IA no WhatsApp",
+        msg="Oi! Quero conhecer a IA do Zaq pra minha empresa", nome_trilha="Agente de IA para WhatsApp",
     )
 
 
@@ -646,6 +738,7 @@ def pagina_teresina() -> str:
 <div class="ramos">
 {chr(10).join(f'<a href="/{r["slug"]}.html">{e(r["nome"])}</a>' for r in RAMOS)}
 </div></section>
+{bloco_perto()}
 {bloco_ia()}
 {bloco_numeros()}
 <section id="comeca"><h2>Três conversas. Nenhum formulário.</h2>
@@ -654,7 +747,7 @@ def pagina_teresina() -> str:
 <li><b>A gente monta o Zaq para você.</b> Com as palavras do seu ramo, os seus números e o seu WhatsApp conectado.</li>
 <li><b>Você acompanha de onde estiver.</b> O painel na mesa, o app no bolso, e o Zaq te avisando do que importa.</li>
 </ul></section>"""
-    perguntas = p["perguntas"] + [PERGUNTAS_GERAIS[0]]
+    perguntas = p["perguntas"] + PERGUNTAS_GERAIS[:2]
     return pagina(
         slug=p["slug"], titulo=p["titulo"], descricao=p["descricao"], eyebrow="Teresina · Piauí",
         h1=p["h1"], abertura=p["abertura"], corpo=corpo, perguntas=perguntas,
@@ -684,7 +777,7 @@ Preço sob orçamento (setup mais mensalidade), sem plano de prateleira. Contato
 ## Páginas principais
 
 - [Início]({SITE}/)
-- [IA no WhatsApp para empresas]({SITE}/{PAGINA_IA['slug']}.html)
+- [Agente de IA para WhatsApp]({SITE}/{PAGINA_IA['slug']}.html)
 - [IA para empresas em Teresina]({SITE}/{PAGINA_TERESINA['slug']}.html)
 - [O que mudou no Zaq]({SITE}/atualizacoes.html)
 
@@ -703,6 +796,9 @@ def main() -> None:
     faltando = {r["id"] for r in RAMOS} - set(home)
     if faltando:
         raise SystemExit(f"ramos sem bloco na home: {sorted(faltando)}")
+    sem_texto = [r["id"] for r in RAMOS if r["id"] not in PERTO or r["id"] not in TROCA]
+    if sem_texto:
+        raise SystemExit(f"ramos sem acompanhamento (PERTO) ou troca de sistema (TROCA): {sem_texto}")
     gerados = []
     for r in RAMOS:
         (RAIZ / f"{r['slug']}.html").write_text(pagina_ramo(r, home), encoding="utf-8")
