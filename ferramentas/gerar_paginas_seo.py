@@ -30,6 +30,12 @@ SITE = "https://zaq-ia.com"
 WHATS = "5586981885930"
 # O número oficial do Zaq, onde a IA responde primeiro. Só para quem vem do anúncio.
 WHATS_ANUNCIO = "5586995255525"
+# O código que o Zaq lê na mensagem e mostra na origem do lead: [#G1], ou [#G1A], [#G1B] e [#G1C] por
+# grupo de anúncio (utm_content=a, b ou c no link do anúncio).
+CODIGO_ANUNCIO = "G1"
+# A conversão "tocou no WhatsApp" do Google Ads, no formato "AW-000000000/rotulo". Vazia, nada do Google
+# entra na página. Preenchida, a etiqueta só carrega para quem veio do anúncio.
+CONVERSAO_GOOGLE = ""
 HOJE = date.today().isoformat()
 
 # ---------------------------------------------------------------------------
@@ -726,19 +732,26 @@ def script_anuncio() -> str:
 
     O link do anúncio leva utm_source=google&utm_medium=cpc; o gclid e os irmãos dele cobrem a marcação
     automática. Sem script, ou vindo de outro lugar, o botão fica como o HTML já traz: o WHATS.
+
+    O utm_content vem do endereço, que qualquer um edita: só a, b ou c entram no código.
     """
-    destino = json.dumps(link_whats(CLINICA["anuncio"]["msg"], WHATS_ANUNCIO))
+    if CONVERSAO_GOOGLE and not re.fullmatch(r"AW-\d+/[\w-]+", CONVERSAO_GOOGLE):
+        raise SystemExit("CONVERSAO_GOOGLE fora do formato AW-000000000/rotulo")
+    destino = json.dumps(link_whats(CLINICA["anuncio"]["msg"] + " ", WHATS_ANUNCIO))
     return f"""<script>
 (function(){{
   var q=new URLSearchParams(location.search);
   var anuncio=q.has('gclid')||q.has('gbraid')||q.has('wbraid')||(q.get('utm_source')==='google'&&q.get('utm_medium')==='cpc');
   if(!anuncio)return;
-  document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function(a){{
-    a.href={destino};
+  var grupo=(q.get('utm_content')||'').toUpperCase();
+  var codigo='[#{CODIGO_ANUNCIO}'+(/^[ABC]$/.test(grupo)?grupo:'')+']';
+  var botoes=document.querySelectorAll('a[href^="https://wa.me/"]');
+  botoes.forEach(function(a){{
+    a.href={destino}+encodeURIComponent(codigo);
     a.textContent=a.textContent.replace('orçamento','demonstração');
   }});
   document.querySelectorAll('.so-anuncio').forEach(function(p){{p.hidden=false}});
-}})();
+{medicao_google()}}})();
 </script>
 """
 
@@ -781,6 +794,19 @@ def bloco_whatsapp(ramo: str, para: str, conversa: str) -> str:
 <figure class="mini conversa"><a href="/app/zap-{ramo}.webp" target="_blank" rel="noopener" title="Abrir a tela inteira"><img src="/app/zap-{ramo}.webp" alt="Tela de atendimento do Zaq para {e(para)}: a lista de conversas, a conversa aberta e a resposta sugerida pela IA" width="{TELA_TAM[0]}" height="{TELA_TAM[1]}" loading="lazy"></a>
 <figcaption><h3>E é isto que a sua equipe vê</h3><p>Todas as conversas num lugar só. Ao lado, a IA sugere a resposta, resume a conversa e diz o que a pessoa quer.</p></figcaption></figure>
 </div>{app}</section>"""
+
+
+def medicao_google() -> str:
+    """Conta no Google Ads o toque no WhatsApp. Vazio enquanto não há conversão criada na conta."""
+    if not CONVERSAO_GOOGLE:
+        return ""
+    etiqueta = CONVERSAO_GOOGLE.split("/")[0]
+    return f"""  window.dataLayer=window.dataLayer||[];
+  function gtag(){{dataLayer.push(arguments)}}
+  gtag('js',new Date());gtag('config','{etiqueta}');
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id={etiqueta}';document.head.appendChild(s);
+  botoes.forEach(function(a){{a.addEventListener('click',function(){{gtag('event','conversion',{{send_to:'{CONVERSAO_GOOGLE}'}})}})}});
+"""
 
 
 def bloco_numeros() -> str:
