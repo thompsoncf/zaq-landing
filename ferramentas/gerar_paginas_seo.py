@@ -43,7 +43,7 @@ ANUNCIO_AVISO = "Quem responde primeiro é a nossa IA. Depois, uma pessoa da equ
 CSS_ANUNCIO = "\n.so-anuncio{color:var(--text-dim);font-size:.92rem;max-width:44ch;margin-top:12px}\n"
 # A conversão "tocou no WhatsApp" do Google Ads, no formato "AW-000000000/rotulo". Vazia, nada do Google
 # entra na página. Preenchida, a etiqueta só carrega para quem veio do anúncio.
-CONVERSAO_GOOGLE = ""
+CONVERSAO_GOOGLE = "AW-18574835646/NgEoCNCDp7gdEL7_lZlF"
 HOJE = date.today().isoformat()
 
 # ---------------------------------------------------------------------------
