@@ -89,6 +89,43 @@ footer p{color:var(--text-faint);font-size:13px;margin-top:6px}
 footer a{color:var(--text-dim)}
 a:focus-visible,summary:focus-visible{outline:2px solid var(--neon);outline-offset:3px}
 
+.minis{display:grid;gap:26px;margin-top:18px}
+.minis .mini{margin:0}
+.mini a{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.mini a:hover{border-color:var(--neon)}
+.mini img{border:0;border-radius:0}
+.mini h3{color:var(--text);margin-top:12px}
+.mini figcaption{margin-top:0}
+.mini figcaption p{font-size:.95rem;color:var(--text-dim);margin-top:4px}
+.zap{display:grid;gap:30px;margin-top:20px}
+.zap .mini{margin:0}
+.aparelho{width:100%;max-width:360px;margin:0 auto;display:flex;flex-direction:column;gap:9px;background:#0D1511;border:1px solid var(--line);border-radius:22px;padding:18px 14px;font-size:.93rem;line-height:1.42}
+.aparelho .quem-fala{align-self:center;font-size:.8rem;color:var(--text-dim);background:var(--surface);border-radius:999px;padding:4px 12px}
+.aparelho .msg{max-width:88%;padding:9px 12px;border-radius:13px;background:var(--line);align-self:flex-start;border-top-left-radius:4px}
+.aparelho .out{align-self:flex-end;background:#0F4A36;border-radius:13px;border-top-right-radius:4px}
+.aparelho .t{display:block;text-align:right;font-size:.75rem;color:#A9BDB2;margin-top:2px}
+.aparelho .summary{background:rgba(0,0,0,.25);border-radius:10px;padding:9px 11px;margin-top:7px;display:grid;gap:5px;font-size:.86rem}
+.aparelho .row{display:flex;justify-content:space-between;gap:12px}
+.aparelho .row b{text-align:right}
+.aparelho .ok,.aparelho .link{color:var(--neon-bright)}
+.no-app{margin-top:34px}
+.fones{display:flex;gap:16px;overflow-x:auto;margin-top:14px;padding-bottom:10px;scroll-snap-type:x mandatory}
+.fones figure{flex:0 0 200px;margin:0;scroll-snap-align:start}
+@media(max-width:679px){
+.mini a{aspect-ratio:4/3}
+.mini img{width:168%;max-width:none}
+.conversa img{width:205%;margin-left:-57%}
+}
+@media(min-width:680px){
+.minis{grid-template-columns:1fr 1fr;gap:28px 22px}
+.minis .mini:first-child:nth-last-child(odd){grid-column:1/-1}
+.fones{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible}
+}
+@media(min-width:900px){
+.wrap{max-width:1040px}
+.zap{grid-template-columns:340px 1fr;align-items:center;gap:36px}
+}
+
 .so-anuncio{color:var(--text-dim);font-size:.92rem;max-width:44ch;margin-top:12px}
 </style>
 </head>
@@ -115,8 +152,14 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--neon);outline-offs
 <li><b>A nota vira material contado</b>: 60 sacos entram, "usei 15 na casa 2" dá baixa, o almoxarifado avisa o mínimo.</li>
 <li><b>Mapa 3D na sua planta</b> e <b>suprimentos</b>: cotação, pedido de compra, nota conferida, ferramenta com etiqueta QR.</li>
 </ul>
-<figure><img src="/app/tela-obras.webp" alt="Quadro de obras no Zaq: casas da quadra, etapas e atenção" width="960" height="597" loading="lazy"><figcaption>Quadro de obras no Zaq: casas da quadra, etapas e atenção</figcaption></figure>
+<figure><img src="/app/tela-obras.webp" alt="Quadro de obras no Zaq: etapas, gasto contra o previsto e o que pede atenção" width="960" height="597" loading="lazy"><figcaption>Quadro de obras no Zaq: etapas, gasto contra o previsto e o que pede atenção</figcaption></figure>
 </section>
+<section id="telas"><h2>Mais telas por dentro</h2>
+<p class="dim">Toque numa tela para ver inteira. São do sistema, com empresa e pessoas inventadas.</p>
+<div class="minis">
+<figure class="mini"><a href="/app/tela-obras-casa.webp" target="_blank" rel="noopener" title="Abrir a tela inteira"><img src="/app/tela-obras-casa.webp" alt="Ficha de uma casa em obra no Zaq: gasto, venda e margem previstas e os papéis pendentes" width="1200" height="746" loading="lazy"></a><figcaption><h3>Quanto a casa custou até hoje</h3><p>Gasto contra o previsto, margem, custo por metro e os papéis que travam o repasse.</p></figcaption></figure>
+<figure class="mini"><a href="/app/tela-obras-funil.webp" target="_blank" rel="noopener" title="Abrir a tela inteira"><img src="/app/tela-obras-funil.webp" alt="Pré-venda da construtora no Zaq: quem pediu obra, quem ficou para depois e o valor de cada um" width="1200" height="746" loading="lazy"></a><figcaption><h3>Quem quer construir com você</h3><p>Cada pessoa que chamou, com a última mensagem, o valor e quem da equipe está cuidando.</p></figcaption></figure>
+</div></section>
 <section id="acompanhamento"><h2>Você não fica sozinho com o sistema</h2>
 <p class="dim">Sistema parado é dinheiro jogado fora. Por isso a nossa equipe fica junto até a sua usar o Zaq de verdade, e continua por perto depois.</p>
 <ol class="fases">
@@ -150,6 +193,21 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--neon);outline-offs
 <div><b>90</b><span>contratos assinados pelo celular, sem papel</span></div>
 </div>
 <p class="nota">números do próprio sistema em 27/12/2026</p></section>
+<section id="whatsapp"><h2>No WhatsApp, funciona assim</h2>
+<div class="zap">
+<div class="aparelho">
+<span class="quem-fala">o mestre de obras fala com o Zaq</span>
+<div class="msg out">usei 15 sacos de cimento na casa 2<span class="t">7:30</span></div>
+<div class="msg in">Anotado 👇
+<div class="summary"><div class="row"><span>🏠 Casa 2</span><b>quadra B</b></div><div class="row"><span>🧱 Cimento</span><b>−15 sacos</b></div><div class="row"><span>📦 Depósito</span><b>45 sacos</b></div><div class="ok">✓ Lançado na obra, sem valor na tela do mestre</div></div>
+<span class="t">7:30</span>
+</div>
+<div class="msg out">📷 foto da alvenaria da casa 2<span class="t">7:31</span></div>
+<div class="msg in">Etapa <b>alvenaria</b> marcada na casa 2. Já aparece em "Do campo" pro escritório e a casa cresceu no mapa 🗺️<span class="t">7:31</span></div>
+</div>
+<figure class="mini conversa"><a href="/app/zap-obras.webp" target="_blank" rel="noopener" title="Abrir a tela inteira"><img src="/app/zap-obras.webp" alt="Tela de atendimento do Zaq para construção e reforma: a lista de conversas, a conversa aberta e a resposta sugerida pela IA" width="1200" height="746" loading="lazy"></a>
+<figcaption><h3>E é isto que a sua equipe vê</h3><p>Todas as conversas num lugar só. Ao lado, a IA sugere a resposta, resume a conversa e diz o que a pessoa quer.</p></figcaption></figure>
+</div></section>
 <section id="ramos"><h2>O Zaq em outros ramos</h2>
 <div class="ramos">
 <a href="/sistema-para-clinica.html">Clínica</a>

@@ -88,6 +88,43 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center}
 footer p{color:var(--text-faint);font-size:13px;margin-top:6px}
 footer a{color:var(--text-dim)}
 a:focus-visible,summary:focus-visible{outline:2px solid var(--neon);outline-offset:3px}
+
+.minis{display:grid;gap:26px;margin-top:18px}
+.minis .mini{margin:0}
+.mini a{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.mini a:hover{border-color:var(--neon)}
+.mini img{border:0;border-radius:0}
+.mini h3{color:var(--text);margin-top:12px}
+.mini figcaption{margin-top:0}
+.mini figcaption p{font-size:.95rem;color:var(--text-dim);margin-top:4px}
+.zap{display:grid;gap:30px;margin-top:20px}
+.zap .mini{margin:0}
+.aparelho{width:100%;max-width:360px;margin:0 auto;display:flex;flex-direction:column;gap:9px;background:#0D1511;border:1px solid var(--line);border-radius:22px;padding:18px 14px;font-size:.93rem;line-height:1.42}
+.aparelho .quem-fala{align-self:center;font-size:.8rem;color:var(--text-dim);background:var(--surface);border-radius:999px;padding:4px 12px}
+.aparelho .msg{max-width:88%;padding:9px 12px;border-radius:13px;background:var(--line);align-self:flex-start;border-top-left-radius:4px}
+.aparelho .out{align-self:flex-end;background:#0F4A36;border-radius:13px;border-top-right-radius:4px}
+.aparelho .t{display:block;text-align:right;font-size:.75rem;color:#A9BDB2;margin-top:2px}
+.aparelho .summary{background:rgba(0,0,0,.25);border-radius:10px;padding:9px 11px;margin-top:7px;display:grid;gap:5px;font-size:.86rem}
+.aparelho .row{display:flex;justify-content:space-between;gap:12px}
+.aparelho .row b{text-align:right}
+.aparelho .ok,.aparelho .link{color:var(--neon-bright)}
+.no-app{margin-top:34px}
+.fones{display:flex;gap:16px;overflow-x:auto;margin-top:14px;padding-bottom:10px;scroll-snap-type:x mandatory}
+.fones figure{flex:0 0 200px;margin:0;scroll-snap-align:start}
+@media(max-width:679px){
+.mini a{aspect-ratio:4/3}
+.mini img{width:168%;max-width:none}
+.conversa img{width:205%;margin-left:-57%}
+}
+@media(min-width:680px){
+.minis{grid-template-columns:1fr 1fr;gap:28px 22px}
+.minis .mini:first-child:nth-last-child(odd){grid-column:1/-1}
+.fones{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible}
+}
+@media(min-width:900px){
+.wrap{max-width:1040px}
+.zap{grid-template-columns:340px 1fr;align-items:center;gap:36px}
+}
 </style>
 </head>
 <body>
@@ -112,6 +149,12 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--neon);outline-offs
 </ul>
 <figure><img src="/app/tela-otica.webp" alt="Ordens de serviço da ótica no Zaq: no laboratório, prontas para retirar e entregues" width="960" height="597" loading="lazy"><figcaption>Ordens de serviço da ótica no Zaq: no laboratório, prontas para retirar e entregues</figcaption></figure>
 </section>
+<section id="telas"><h2>Mais telas por dentro</h2>
+<p class="dim">Toque numa tela para ver inteira. São do sistema, com empresa e pessoas inventadas.</p>
+<div class="minis">
+<figure class="mini"><a href="/app/tela-otica-funil.webp" target="_blank" rel="noopener" title="Abrir a tela inteira"><img src="/app/tela-otica-funil.webp" alt="Funil da ótica no Zaq: receita recebida, orçamento enviado, no laboratório e pronto para retirar" width="1200" height="746" loading="lazy"></a><figcaption><h3>Da receita ao óculos pronto</h3><p>Cada cliente na sua etapa: receita recebida, orçamento, laboratório e pronto para retirar.</p></figcaption></figure>
+<figure class="mini"><a href="/app/tela-otica-financeiro.webp" target="_blank" rel="noopener" title="Abrir a tela inteira"><img src="/app/tela-otica-financeiro.webp" alt="Financeiro da ótica no Zaq: o sinal e o saldo de cada ordem de serviço" width="1200" height="746" loading="lazy"></a><figcaption><h3>O sinal e o saldo de cada OS</h3><p>O dinheiro da ordem de serviço entra sozinho no financeiro, com o nome do cliente.</p></figcaption></figure>
+</div></section>
 <section id="acompanhamento"><h2>Você não fica sozinho com o sistema</h2>
 <p class="dim">Sistema parado é dinheiro jogado fora. Por isso a nossa equipe fica junto até a sua usar o Zaq de verdade, e continua por perto depois.</p>
 <ol class="fases">
@@ -145,6 +188,21 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--neon);outline-offs
 <div><b>90</b><span>contratos assinados pelo celular, sem papel</span></div>
 </div>
 <p class="nota">números do próprio sistema em 27/12/2026</p></section>
+<section id="whatsapp"><h2>No WhatsApp, funciona assim</h2>
+<div class="zap">
+<div class="aparelho">
+<span class="quem-fala">o cliente fala com a ótica</span>
+<div class="msg out">Saiu minha receita nova, quero fazer os óculos<span class="t">14:20</span></div>
+<div class="msg in">Ótimo! Me manda a foto da receita 📷 e eu já abro a ordem de serviço.<span class="t">14:20</span></div>
+<div class="msg in">Pronto 👇
+<div class="summary"><div class="row"><span>👓 OS 0412</span><b>OD −2,00 · OE −1,75</b></div><div class="row"><span>🕶️ Armação</span><b>a sua, com lente nova</b></div><div class="row"><span>🔬 Lente</span><b>antirreflexo · lab. 7 dias</b></div><div class="ok">✓ Sinal via Pix no link; aviso quando ficar pronto</div></div>
+<span class="t">14:21</span>
+</div>
+<div class="msg in">Seus óculos ficaram prontos! Pode retirar na <b>loja Centro</b> até as 18h 😊<span class="t">sex 11:05</span></div>
+</div>
+<figure class="mini conversa"><a href="/app/zap-otica.webp" target="_blank" rel="noopener" title="Abrir a tela inteira"><img src="/app/zap-otica.webp" alt="Tela de atendimento do Zaq para ótica: a lista de conversas, a conversa aberta e a resposta sugerida pela IA" width="1200" height="746" loading="lazy"></a>
+<figcaption><h3>E é isto que a sua equipe vê</h3><p>Todas as conversas num lugar só. Ao lado, a IA sugere a resposta, resume a conversa e diz o que a pessoa quer.</p></figcaption></figure>
+</div></section>
 <section id="ramos"><h2>O Zaq em outros ramos</h2>
 <div class="ramos">
 <a href="/sistema-para-clinica.html">Clínica</a>
