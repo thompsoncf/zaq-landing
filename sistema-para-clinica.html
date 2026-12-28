@@ -272,13 +272,18 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--neon);outline-offs
   var anuncio=q.has('gclid')||q.has('gbraid')||q.has('wbraid')||(q.get('utm_source')==='google'&&q.get('utm_medium')==='cpc');
   if(!anuncio)return;
   var grupo=(q.get('utm_content')||'').toUpperCase();
-  var codigo='[#G1'+(/^[ABC]$/.test(grupo)?grupo:'')+']';
+  var codigo='[#G1'+(/^[A-D]$/.test(grupo)?grupo:'')+']';
   var botoes=document.querySelectorAll('a[href^="https://wa.me/"]');
   botoes.forEach(function(a){
     a.href="https://wa.me/5586995255525?text=Oi%21%20Vi%20o%20Zaq%20no%20Google%20e%20quero%20uma%20demonstra%C3%A7%C3%A3o%20para%20a%20minha%20cl%C3%ADnica.%20"+encodeURIComponent(codigo);
     a.textContent=a.textContent.replace('orçamento','demonstração');
   });
   document.querySelectorAll('.so-anuncio').forEach(function(p){p.hidden=false});
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments)}
+  gtag('js',new Date());gtag('config','AW-18574835646');
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=AW-18574835646';document.head.appendChild(s);
+  botoes.forEach(function(a){a.addEventListener('click',function(){gtag('event','conversion',{send_to:'AW-18574835646/NgEoCNCDp7gdEL7_lZlF'})})});
 })();
 </script>
 </body>

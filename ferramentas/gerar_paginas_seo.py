@@ -30,12 +30,20 @@ SITE = "https://zaq-ia.com"
 WHATS = "5586981885930"
 # O número oficial do Zaq, onde a IA responde primeiro. Só para quem vem do anúncio.
 WHATS_ANUNCIO = "5586995255525"
-# O código que o Zaq lê na mensagem e mostra na origem do lead: [#G1], ou [#G1A], [#G1B] e [#G1C] por
-# grupo de anúncio (utm_content=a, b ou c no link do anúncio).
+# O código que o Zaq lê na mensagem e mostra na origem do lead: [#G1], ou com a letra do grupo de anúncio,
+# que vem no utm_content do link: A clínica, B estética, C hospital, D construção.
 CODIGO_ANUNCIO = "G1"
+# Os ramos com anúncio no Google e a mensagem pronta de quem chega por ele.
+ANUNCIO_MSG = {
+    "clinica": "Oi! Vi o Zaq no Google e quero uma demonstração para a minha clínica.",
+    "hospital": "Oi! Vi o Zaq no Google e quero uma demonstração para o meu hospital.",
+    "obras": "Oi! Vi o Zaq no Google e quero uma demonstração para a minha construtora.",
+}
+ANUNCIO_AVISO = "Quem responde primeiro é a nossa IA. Depois, uma pessoa da equipe continua com você."
+CSS_ANUNCIO = "\n.so-anuncio{color:var(--text-dim);font-size:.92rem;max-width:44ch;margin-top:12px}\n"
 # A conversão "tocou no WhatsApp" do Google Ads, no formato "AW-000000000/rotulo". Vazia, nada do Google
 # entra na página. Preenchida, a etiqueta só carrega para quem veio do anúncio.
-CONVERSAO_GOOGLE = ""
+CONVERSAO_GOOGLE = "AW-18574835646/NgEoCNCDp7gdEL7_lZlF"
 HOJE = date.today().isoformat()
 
 # ---------------------------------------------------------------------------
@@ -292,10 +300,6 @@ CLINICA = {
         ("clinica-repasse.webp", 760, 685, "Tela Repasse do mês: quanto cada profissional tem a receber", "O repasse se calcula sozinho", "Você define a regra de cada procedimento uma vez. Cada profissional vê só o dele, e no fim do mês você gera a conta a pagar num toque."),
     ],
     "fecho": ("Veja o Zaq com a rotina da sua clínica.", "Mande uma mensagem no WhatsApp. A gente mostra o Zaq pela internet, e o orçamento vai por escrito."),
-    "anuncio": {
-        "msg": "Oi! Vi o Zaq no Google e quero uma demonstração para a minha clínica.",
-        "aviso": "Quem responde primeiro é a nossa IA. Depois, uma pessoa da equipe continua com você.",
-    },
 }
 
 # As telas do sistema em cada página de ramo (27/12/2026): todas fotografadas no Zaq de verdade, com empresa e pessoas
@@ -727,24 +731,24 @@ def bloco_troca(ramo: str) -> str:
 <p class="dim">Depende do que o seu sistema deixa exportar. A gente confere isso antes de você decidir.</p></section>"""
 
 
-def script_anuncio() -> str:
+def script_anuncio(ramo: str) -> str:
     """Quem vem do anúncio do Google fala com a IA do número oficial, com a mensagem que diz de onde veio.
 
     O link do anúncio leva utm_source=google&utm_medium=cpc; o gclid e os irmãos dele cobrem a marcação
     automática. Sem script, ou vindo de outro lugar, o botão fica como o HTML já traz: o WHATS.
 
-    O utm_content vem do endereço, que qualquer um edita: só a, b ou c entram no código.
+    O utm_content vem do endereço, que qualquer um edita: só a, b, c ou d entram no código.
     """
     if CONVERSAO_GOOGLE and not re.fullmatch(r"AW-\d+/[\w-]+", CONVERSAO_GOOGLE):
         raise SystemExit("CONVERSAO_GOOGLE fora do formato AW-000000000/rotulo")
-    destino = json.dumps(link_whats(CLINICA["anuncio"]["msg"] + " ", WHATS_ANUNCIO))
+    destino = json.dumps(link_whats(ANUNCIO_MSG[ramo] + " ", WHATS_ANUNCIO))
     return f"""<script>
 (function(){{
   var q=new URLSearchParams(location.search);
   var anuncio=q.has('gclid')||q.has('gbraid')||q.has('wbraid')||(q.get('utm_source')==='google'&&q.get('utm_medium')==='cpc');
   if(!anuncio)return;
   var grupo=(q.get('utm_content')||'').toUpperCase();
-  var codigo='[#{CODIGO_ANUNCIO}'+(/^[ABC]$/.test(grupo)?grupo:'')+']';
+  var codigo='[#{CODIGO_ANUNCIO}'+(/^[A-D]$/.test(grupo)?grupo:'')+']';
   var botoes=document.querySelectorAll('a[href^="https://wa.me/"]');
   botoes.forEach(function(a){{
     a.href={destino}+encodeURIComponent(codigo);
@@ -834,7 +838,9 @@ def pagina(*, slug, titulo, descricao, eyebrow, h1, abertura, corpo, perguntas, 
 <p class="sub">{e(abertura)}</p>
 <a class="cta" href="{e(zap)}" target="_blank" rel="noopener">Pedir orçamento no WhatsApp →</a>"""
     if ao_lado:
-        topo = f'<div class="abre"><div>\n{topo}\n<p class="so-anuncio" hidden>{e(CLINICA["anuncio"]["aviso"])}</p>\n</div>\n{ao_lado}\n</div>'
+        topo = f'<div class="abre"><div>\n{topo}\n<p class="so-anuncio" hidden>{e(ANUNCIO_AVISO)}</p>\n</div>\n{ao_lado}\n</div>'
+    elif no_fim:
+        topo += f'\n<p class="so-anuncio" hidden>{e(ANUNCIO_AVISO)}</p>'
     return f"""<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -895,7 +901,9 @@ def pagina_ramo(r: dict, home: dict, conversas: dict[str, str]) -> str:
     proprio = {"css_extra": CSS_RAMO}
     if clinica:
         corpo = f"{bloco_perto(r['id'])}\n{corpo}"
-        proprio = {"css_extra": CSS_RAMO + CSS_CLINICA, "ao_lado": conversa_clinica(), "fecho": CLINICA["fecho"], "no_fim": script_anuncio()}
+        proprio = {"css_extra": CSS_RAMO + CSS_CLINICA, "ao_lado": conversa_clinica(), "fecho": CLINICA["fecho"], "no_fim": script_anuncio(r["id"])}
+    elif r["id"] in ANUNCIO_MSG:
+        proprio = {"css_extra": CSS_RAMO + CSS_ANUNCIO, "no_fim": script_anuncio(r["id"])}
     return pagina(
         slug=r["slug"], titulo=r["titulo"], descricao=r["descricao"], eyebrow=f"Zaq para {para}",
         h1=r["h1"], abertura=r["abertura"], corpo=corpo, perguntas=r["perguntas"] + PERGUNTAS_GERAIS,

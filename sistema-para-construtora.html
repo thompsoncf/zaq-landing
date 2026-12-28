@@ -125,6 +125,8 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--neon);outline-offs
 .wrap{max-width:1040px}
 .zap{grid-template-columns:340px 1fr;align-items:center;gap:36px}
 }
+
+.so-anuncio{color:var(--text-dim);font-size:.92rem;max-width:44ch;margin-top:12px}
 </style>
 </head>
 <body>
@@ -137,6 +139,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--neon);outline-offs
 <h1>Sistema para construtora, do projeto à medição</h1>
 <p class="sub">O Zaq lê as pranchas do projeto e ajuda a montar o orçamento. Depois acompanha a obra: cronograma, gasto de cada etapa, diário pelo celular e a medição do mês, com as fotos, para o cliente.</p>
 <a class="cta" href="https://wa.me/5586981885930?text=Oi%21%20Trabalho%20com%20constru%C3%A7%C3%A3o%20e%20quero%20um%20or%C3%A7amento%20do%20Zaq" target="_blank" rel="noopener">Pedir orçamento no WhatsApp →</a>
+<p class="so-anuncio" hidden>Quem responde primeiro é a nossa IA. Depois, uma pessoa da equipe continua com você.</p>
 </div></header>
 <main><div class="wrap">
 <section id="recursos"><h2>O que o Zaq faz para construção e reforma</h2>
@@ -232,5 +235,25 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--neon);outline-offs
 <div class="fecha"><h2>Me conta o seu ramo.</h2><p class="dim">Uma mensagem no WhatsApp e a gente te mostra o Zaq falando a sua língua. Cada negócio é um orçamento, por escrito.</p><a class="cta" href="https://wa.me/5586981885930?text=Oi%21%20Trabalho%20com%20constru%C3%A7%C3%A3o%20e%20quero%20um%20or%C3%A7amento%20do%20Zaq" target="_blank" rel="noopener">Falar no WhatsApp →</a></div>
 </div></main>
 <footer><div class="wrap"><p><b>Zaq</b> · sistema com IA no WhatsApp · feito em Teresina, Piauí 🇧🇷</p><p><a href="/">início</a> · <a href="/ia-no-whatsapp-para-empresas.html">agente de IA para WhatsApp</a> · <a href="/ia-para-empresas-em-teresina.html">Teresina</a> · <a href="/atualizacoes.html">o que mudou</a> · <a href="/seja-parceiro.html">seja parceiro</a> · <a href="https://app.zaq-ia.com/login">entrar</a></p></div></footer>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search);
+  var anuncio=q.has('gclid')||q.has('gbraid')||q.has('wbraid')||(q.get('utm_source')==='google'&&q.get('utm_medium')==='cpc');
+  if(!anuncio)return;
+  var grupo=(q.get('utm_content')||'').toUpperCase();
+  var codigo='[#G1'+(/^[A-D]$/.test(grupo)?grupo:'')+']';
+  var botoes=document.querySelectorAll('a[href^="https://wa.me/"]');
+  botoes.forEach(function(a){
+    a.href="https://wa.me/5586995255525?text=Oi%21%20Vi%20o%20Zaq%20no%20Google%20e%20quero%20uma%20demonstra%C3%A7%C3%A3o%20para%20a%20minha%20construtora.%20"+encodeURIComponent(codigo);
+    a.textContent=a.textContent.replace('orçamento','demonstração');
+  });
+  document.querySelectorAll('.so-anuncio').forEach(function(p){p.hidden=false});
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments)}
+  gtag('js',new Date());gtag('config','AW-18574835646');
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=AW-18574835646';document.head.appendChild(s);
+  botoes.forEach(function(a){a.addEventListener('click',function(){gtag('event','conversion',{send_to:'AW-18574835646/NgEoCNCDp7gdEL7_lZlF'})})});
+})();
+</script>
 </body>
 </html>
