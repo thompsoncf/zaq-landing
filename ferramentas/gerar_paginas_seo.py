@@ -428,8 +428,9 @@ PAGINA_TERESINA = {
 # ---------------------------------------------------------------------------
 # A página da ficha: entrega o modelo pronto e, no fim, apresenta o Zaq. As perguntas e os arquivos da ficha moram em
 # fichas_anamnese.py. Prazo de guarda: Lei 13.787/2018, art. 6º; dado de saúde: Lei 13.709/2018, art. 5º, II (conferidas
-# em 29/12/2026). O que se diz do Zaq foi conferido no Guia no mesmo dia. O Zaq NÃO manda a ficha para o paciente
-# responder pelo celular: não prometer.
+# em 29/12/2026). O que se diz do Zaq foi conferido no sistema no mesmo dia: a pré-consulta que o paciente
+# responde pelo link (clinica_preconsulta: motivo, alergia, remédio e gravidez, NÃO a ficha inteira), a escuta que escreve
+# só o que foi dito na consulta (clinica_escuta_rascunho) e o retorno que abre com a última consulta (clinica_modelos_evo).
 PAGINA_FICHA = {
     "slug": "ficha-de-anamnese",
     "titulo": "Ficha de anamnese pronta: modelo grátis em Word e PDF | Zaq",
@@ -442,11 +443,12 @@ PAGINA_FICHA = {
         ("Pergunte de novo a cada retorno.", "Alergia, remédio e gravidez mudam. Anote a mudança com a data."),
         ("Mude o que precisar.", "O arquivo do Word é seu: ponha a sua logo e troque as perguntas. É um modelo de apoio, e quem decide o que perguntar é o profissional responsável."),
     ],
-    "zaq": [
-        ("A anamnese já abre pronta.", "O prontuário tem modelo por especialidade e salva sozinho enquanto o profissional escreve."),
-        ("A alergia não fica escondida na pasta.", "Ela aparece como alerta na agenda, antes de o paciente entrar."),
-        ("A IA escreve o rascunho.", "Com o OK do paciente, ela escuta a consulta. O profissional revisa, corrige e assina."),
-        ("E o resto da clínica vai junto.", "A IA atende no WhatsApp e marca a consulta, e a agenda, o caixa e o repasse ficam no mesmo lugar."),
+    "comparacao": [  # (momento, no papel, no Zaq)
+        ("Antes da consulta", "O paciente preenche tudo na recepção, com a prancheta na mão.", "Ele responde pelo celular, antes de sair de casa: o motivo da consulta, alergia, remédio e gravidez."),
+        ("Durante a consulta", "O profissional divide a atenção entre o paciente e a caneta.", "Com o OK do paciente, a IA escuta a conversa e preenche os campos. O profissional revisa, corrige e assina."),
+        ("Alergia", "Fica escrita dentro da pasta.", "Aparece como alerta na agenda e no alto do prontuário."),
+        ("No retorno", "Alguém procura a pasta e lê tudo de novo.", "A consulta já abre com os diagnósticos e os remédios da última vez, para confirmar."),
+        ("Depois", "A recepção liga para marcar a volta.", "A IA atende no WhatsApp e marca. A agenda, o caixa e o repasse ficam no mesmo lugar."),
     ],
     "perguntas": [
         ("O que é a ficha de anamnese?", "É a entrevista que abre o atendimento, por escrito: o que a pessoa sente, as doenças que já teve, as alergias, os remédios que usa e os hábitos. É por ela que o profissional sabe o que pode e o que não pode fazer naquele caso."),
@@ -681,9 +683,33 @@ CSS_PAGINA_FICHA = """
 .inteira{position:absolute;left:50%;bottom:20px;z-index:1;transform:translateX(-50%);font:600 1rem var(--body);padding:12px 20px;border-radius:999px;border:1px solid #0B6B45;background:#fff;color:#0B6B45;cursor:pointer;white-space:nowrap}
 .inteira:hover{background:#EEF5F1}
 .inteira:focus-visible{outline:2px solid #0B6B45;outline-offset:3px}
-.no-zaq{display:grid;gap:22px;margin-top:16px}
-.no-zaq figure,.no-zaq .lista{margin:0}
-@media(min-width:760px){.no-zaq{grid-template-columns:300px 1fr;align-items:center;gap:28px}}
+.lado{display:grid;gap:22px;margin-top:20px}
+.lado figure{margin:0}
+.lado h3{margin:0 0 10px}
+.lado .quadro{aspect-ratio:760/738;overflow:hidden;border-radius:14px;border:1px solid var(--line);background:#fff}
+.lado .quadro img{border:0;border-radius:0}
+.lado .folha{padding:14px 18px;font-size:16px}
+.lado .folha .f-escrever{margin-top:0}
+.lado .folha .f-escrever p{font-weight:600}
+.lado .folha .f-escrever+.f-escrever{margin-top:13px}
+.compara{width:100%;border-collapse:collapse;margin-top:26px;text-align:left}
+.compara th,.compara td{padding:14px 18px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.compara thead th{font-family:var(--display);font-size:1.08rem;padding-top:0}
+.compara tbody th{font-weight:600;width:21%}
+.compara td{color:var(--text-dim);width:33%}
+.compara td+td{color:var(--text);width:46%;padding-right:0}
+.compara thead th:last-child{color:var(--neon)}
+.compara td span{display:none}
+@media(min-width:760px){.lado{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){
+.compara thead{display:none}
+.compara tr,.compara th,.compara td{display:block;width:auto!important;padding:0;border:0}
+.compara tr{border-bottom:1px solid var(--line);padding:16px 0}
+.compara tbody th{font-family:var(--display);font-size:1.12rem}
+.compara td{margin-top:8px}
+.compara td span{display:block;font-size:.85rem;font-weight:600;color:var(--text-dim)}
+.compara td+td span{color:var(--neon)}
+}
 @media(max-width:560px){
 .folha{padding:20px 16px 28px}
 .escolha,.baixar{gap:8px}
@@ -1050,13 +1076,25 @@ def pagina_ficha() -> str:
     def lista(itens) -> str:
         return '<ul class="lista">\n' + "\n".join(f"<li><b>{e(t)}</b> {e(d)}</li>" for t, d in itens) + "\n</ul>"
 
+    linhas = "\n".join(
+        f"<tr><th scope=\"row\">{e(quando)}</th><td><span>No papel</span>{e(papel)}</td><td><span>No Zaq</span>{e(zaq)}</td></tr>"
+        for quando, papel, zaq in p["comparacao"]
+    )
+    em_branco = "".join(f'<div class="f-escrever"><p>{t}</p>{"<hr>" * n}</div>' for t, n in (("Exame", 3), ("Avaliação e hipótese", 3), ("Conduta", 5)))
     corpo = f"""{modelos}
+<section id="no-zaq"><h2>E se a ficha se preenchesse durante a consulta?</h2>
+<p class="dim">No Zaq, o profissional conversa com o paciente, a IA escreve o rascunho e ele revisa.</p>
+<div class="lado">
+<div><h3>No papel</h3><div class="quadro"><div class="folha">{em_branco}</div></div></div>
+<div><h3>No Zaq, depois da conversa</h3><figure class="quadro"><img src="/app/{img}" alt="{e(alt)}" width="{larg}" height="{alt_px}" loading="lazy"></figure></div>
+</div>
+<table class="compara"><thead><tr><th></th><th>Ficha de papel</th><th>No Zaq</th></tr></thead>
+<tbody>
+{linhas}
+</tbody></table>
+<p class="dim">Veja as telas e o que mais ele faz em <a href="/{RAMOS[0]["slug"]}.html">sistema para clínica</a>. A tela é do sistema, com paciente inventado.</p></section>
 <section id="como-usar"><h2>Como usar a ficha</h2>
-{lista(p["usar"])}</section>
-<section id="no-zaq"><h2>Cansou da pasta de papel? No Zaq é assim</h2>
-<div class="no-zaq"><figure><img src="/app/{img}" alt="{e(alt)}" width="{larg}" height="{alt_px}" loading="lazy"></figure>
-{lista(p["zaq"])}</div>
-<p class="dim">Veja as telas e o que mais ele faz em <a href="/{RAMOS[0]["slug"]}.html">sistema para clínica</a>.</p></section>"""
+{lista(p["usar"])}</section>"""
     # Sem script, as três fichas aparecem inteiras, uma embaixo da outra, e os botões do topo levam a cada uma.
     script = """<script>
 (function(){
