@@ -10,6 +10,7 @@ Preço sob orçamento (setup mais mensalidade), sem plano de prateleira. Contato
 - [Agente de IA para WhatsApp](https://zaq-ia.com/ia-no-whatsapp-para-empresas.html)
 - [IA para empresas em Teresina](https://zaq-ia.com/ia-para-empresas-em-teresina.html)
 - [Ficha de anamnese grátis](https://zaq-ia.com/ficha-de-anamnese.html): modelos em Word e PDF para consulta geral, estética e podologia
+- [Busca de código TUSS](https://zaq-ia.com/codigo-tuss.html): a tabela 22 da ANS (novembro de 2026), pelo nome do dia a dia ou pelo código
 - [O que mudou no Zaq](https://zaq-ia.com/atualizacoes.html)
 
 ## Ramos

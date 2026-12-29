@@ -25,6 +25,7 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import quote
 
+import codigos_tuss
 from fichas_anamnese import CSS_FICHA, CSS_PAPEL, FICHAS, ficha_html
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -33,7 +34,7 @@ WHATS = "5586981885930"
 # O número oficial do Zaq, onde a IA responde primeiro. Só para quem vem do anúncio.
 WHATS_ANUNCIO = "5586995255525"
 # O código que o Zaq lê na mensagem e mostra na origem do lead: [#G1], ou com a letra do grupo de anúncio,
-# que vem no utm_content do link: A clínica, B estética, C hospital, D construção, E ficha de anamnese.
+# que vem no utm_content do link: A clínica, B estética, C hospital, D construção, E ficha de anamnese, F código TUSS.
 CODIGO_ANUNCIO = "G1"
 # Os ramos com anúncio no Google e a mensagem pronta de quem chega por ele.
 ANUNCIO_MSG = {
@@ -41,6 +42,7 @@ ANUNCIO_MSG = {
     "hospital": "Oi! Vi o Zaq no Google e quero uma demonstração para o meu hospital.",
     "obras": "Oi! Vi o Zaq no Google e quero uma demonstração para a minha construtora.",
     "ficha": "Oi! Peguei a ficha de anamnese no site e quero uma demonstração do Zaq para a minha clínica.",
+    "tuss": "Oi! Usei a busca de código TUSS no site e quero uma demonstração do Zaq para a minha clínica.",
 }
 ANUNCIO_AVISO = "Quem responde primeiro é a nossa IA. Depois, uma pessoa da equipe continua com você."
 CSS_ANUNCIO = "\n.so-anuncio{color:var(--text-dim);font-size:.92rem;max-width:44ch;margin-top:12px}\n"
@@ -461,6 +463,35 @@ PAGINA_FICHA = {
 }
 
 
+# A busca do código TUSS. A tabela e as palavras que a busca entende moram em codigos_tuss.py. O que se diz do convênio foi
+# conferido no sistema em 29/12/2026 (Guia, clinica_tiss_guias, _lotes e _glosas). A lista da ANS NÃO vem dentro do Zaq: a
+# clínica põe o código em cada procedimento, uma vez. E quem sobe o lote no portal do plano é a clínica.
+PAGINA_TUSS = {
+    "slug": "codigo-tuss",
+    "titulo": "Código TUSS: busca na tabela TUSS atualizada da ANS | Zaq",
+    "h1": "Ache o código TUSS pelo nome",
+    "descricao": "Busca grátis na tabela TUSS atualizada da ANS: escreva papanicolau, ultrassom ou hemograma e copie o código. Quase 6 mil consultas, exames, cirurgias e terapias.",
+    "abertura": "Escreva do seu jeito: papanicolau, raio x do tórax, ressonância do joelho. A busca encontra o nome que a ANS usa, e você copia o código.",
+    "exemplos": ["papanicolau", "ressonância do joelho", "hemograma", "ultrassom transvaginal"],
+    "comparacao": [
+        ("O código", "Procurar toda vez que chega uma guia.", "Você põe uma vez em cada procedimento, e ele sai sozinho nas guias."),
+        ("O preço de cada plano", "Uma tabela diferente para cada convênio.", "Cada plano com o seu preço. A recepção vê o código e o valor para conferir com a guia antes de atender."),
+        ("As sessões autorizadas", "Contar no papel quantas ainda restam.", "A agenda mostra em que sessão o paciente está e avisa a hora de renovar a guia."),
+        ("O fim do mês", "Juntar guia por guia e digitar no portal do plano.", "O Zaq aponta a guia incompleta e monta o arquivo do lote. Você só envia no portal."),
+        ("A glosa", "Descobrir tarde que o plano não pagou.", "Você marca o que o plano recusou e o motivo, e o valor fica a receber enquanto corre o recurso."),
+    ],
+    "perguntas": [
+        ("O que é o código TUSS?", "É o número de oito dígitos que identifica cada consulta, exame, cirurgia ou terapia nos planos de saúde. A lista é da ANS, a agência que regula os planos, e é a mesma para todos eles."),
+        ("Se tem código, o plano é obrigado a cobrir?", "Não por causa do código. Ele só diz qual é o procedimento. O que o plano tem de cobrir está no Rol da ANS e no contrato do paciente."),
+        ("Qual é a diferença entre TUSS e TISS?", "TUSS é a lista de códigos. TISS é o padrão das guias e dos arquivos que a clínica troca com o plano, e o código TUSS vai dentro deles."),
+        ("Sou paciente. Preciso saber o código?", "Não. A clínica ou o laboratório é que põe o código na guia, a partir do pedido do seu médico."),
+        ("Esta tabela está atualizada?", f"A busca usa a versão de {codigos_tuss.VERSAO_TXT}, a mais nova que a ANS tinha publicado em 29/12/2026. Antes de faturar, confira também a regra do plano: alguns usam códigos próprios."),
+        ("E o código de material, remédio, diária e taxa?", "Fica em outras tabelas da ANS. Aqui estão os procedimentos, que são a tabela 22."),
+    ],
+    "fecho": ("Atende convênio?", "Mande uma mensagem no WhatsApp. A gente mostra o Zaq fazendo a guia, o lote e a conferência do que o plano pagou, e o orçamento vai por escrito."),
+}
+
+
 def ler_ramos_da_home() -> dict[str, dict]:
     texto = (RAIZ / "index.html").read_text(encoding="utf-8")
     achados = {}
@@ -663,6 +694,27 @@ CSS_CLINICA = """
 }
 """
 
+# A tabela "como é hoje / no Zaq" das páginas que entregam uma coisa pronta. No celular, cada linha vira um bloco.
+CSS_COMPARA = """
+.compara{width:100%;border-collapse:collapse;margin-top:26px;text-align:left}
+.compara th,.compara td{padding:14px 18px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.compara thead th{font-family:var(--display);font-size:1.08rem;padding-top:0}
+.compara tbody th{font-weight:600;width:21%}
+.compara td{color:var(--text-dim);width:33%}
+.compara td+td{color:var(--text);width:46%;padding-right:0}
+.compara thead th:last-child{color:var(--neon)}
+.compara td span{display:none}
+@media(max-width:640px){
+.compara thead{display:none}
+.compara tr,.compara th,.compara td{display:block;width:auto!important;padding:0;border:0}
+.compara tr{border-bottom:1px solid var(--line);padding:16px 0}
+.compara tbody th{font-family:var(--display);font-size:1.12rem}
+.compara td{margin-top:8px}
+.compara td span{display:block;font-size:.85rem;font-weight:600;color:var(--text-dim)}
+.compara td+td span{color:var(--neon)}
+}
+"""
+
 # Só da página da ficha: a escolha do modelo, os botões de baixar e a folha. No papel (Ctrl+P) sai só a ficha escolhida.
 CSS_PAGINA_FICHA = """
 .escolha{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
@@ -692,24 +744,7 @@ CSS_PAGINA_FICHA = """
 .lado .folha .f-escrever{margin-top:0}
 .lado .folha .f-escrever p{font-weight:600}
 .lado .folha .f-escrever+.f-escrever{margin-top:13px}
-.compara{width:100%;border-collapse:collapse;margin-top:26px;text-align:left}
-.compara th,.compara td{padding:14px 18px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
-.compara thead th{font-family:var(--display);font-size:1.08rem;padding-top:0}
-.compara tbody th{font-weight:600;width:21%}
-.compara td{color:var(--text-dim);width:33%}
-.compara td+td{color:var(--text);width:46%;padding-right:0}
-.compara thead th:last-child{color:var(--neon)}
-.compara td span{display:none}
 @media(min-width:760px){.lado{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){
-.compara thead{display:none}
-.compara tr,.compara th,.compara td{display:block;width:auto!important;padding:0;border:0}
-.compara tr{border-bottom:1px solid var(--line);padding:16px 0}
-.compara tbody th{font-family:var(--display);font-size:1.12rem}
-.compara td{margin-top:8px}
-.compara td span{display:block;font-size:.85rem;font-weight:600;color:var(--text-dim)}
-.compara td+td span{color:var(--neon)}
-}
 @media(max-width:560px){
 .folha{padding:20px 16px 28px}
 .escolha,.baixar{gap:8px}
@@ -724,6 +759,37 @@ header,.modelo{padding:0}
 .recolhida{max-height:none}
 .recolhida::after{display:none}
 """ + CSS_PAPEL + """.folha{padding:0}
+}
+"""
+
+# Só da página do código TUSS: a busca, o resultado e a lista do dia a dia.
+CSS_TUSS = """
+.busca{margin-top:24px}
+.busca label{display:block;font-weight:600;margin-bottom:8px}
+.busca input{width:100%;font:400 1.15rem var(--body);color:#0A0F0C;background:#fff;border:2px solid var(--neon);border-radius:14px;padding:16px 18px;-webkit-appearance:none;appearance:none}
+.busca input::placeholder{color:#5C6B63}
+.busca input:focus{outline:3px solid var(--neon-borda);outline-offset:2px}
+.exemplos{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;color:var(--text-dim);font-size:.95rem}
+.exemplos[hidden]{display:none}
+.exemplos button{font:500 .95rem var(--body);color:var(--text);background:none;border:1px solid var(--neon-borda);border-radius:999px;padding:9px 14px;cursor:pointer}
+.exemplos button:hover{border-color:var(--neon)}
+.codigos{list-style:none;margin-top:6px}
+.codigos li{display:grid;grid-template-columns:7.2rem 1fr auto;gap:4px 16px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.codigos b{font-family:var(--mono);font-weight:500;font-size:1.08rem;color:var(--neon-bright)}
+.codigos small{display:block;color:var(--text-dim);font-size:.88rem}
+.copiar{font:600 .92rem var(--body);color:var(--text);background:var(--surface);border:1px solid var(--neon-borda);border-radius:999px;padding:10px 16px;cursor:pointer;min-width:6.6rem}
+.copiar:hover{border-color:var(--neon)}
+.copiar.foi{background:var(--neon);border-color:var(--neon);color:#04150C}
+.exemplos button:focus-visible,.copiar:focus-visible{outline:2px solid var(--neon);outline-offset:3px}
+#achados{min-height:3.2rem;margin-top:18px}
+#achados p{margin:0;color:var(--text-dim)}
+.grupos{margin-top:14px}
+.grupos summary{font-size:1.08rem}
+.grupos details{padding:15px 0}
+.fonte{font-size:.92rem;color:var(--text-dim)}
+@media(max-width:600px){
+.codigos li{grid-template-columns:1fr auto}
+.codigos span{grid-column:1/-1;grid-row:2}
 }
 """
 
@@ -817,7 +883,7 @@ def bloco_rotina() -> str:
 {telas}
 </div>
 <p class="dim">E ao lado de cada conversa a IA sugere a resposta, resume e mostra o próximo passo. Mais detalhes em <a href="/{PAGINA_IA["slug"]}.html">agente de IA para WhatsApp</a>. As telas são do sistema, com pacientes inventados.</p>
-<p class="dim">Ainda usa papel? Baixe grátis a <a href="/{PAGINA_FICHA["slug"]}.html">ficha de anamnese pronta</a>, em Word ou PDF.</p></section>"""
+<p class="dim">Ainda usa papel? Baixe grátis a <a href="/{PAGINA_FICHA["slug"]}.html">ficha de anamnese pronta</a>, em Word ou PDF. Atende convênio? Ache o <a href="/{PAGINA_TUSS["slug"]}.html">código TUSS</a> pelo nome.</p></section>"""
 
 
 def bloco_troca(ramo: str) -> str:
@@ -1061,6 +1127,18 @@ def pagina_teresina() -> str:
     )
 
 
+def tabela_compara(itens, coluna: str, rotulo: str) -> str:
+    """`itens` é (momento, como é sem o Zaq, como é no Zaq); `rotulo` é o nome da coluna no celular."""
+    linhas = "\n".join(
+        f'<tr><th scope="row">{e(quando)}</th><td><span>{e(rotulo)}</span>{e(antes)}</td><td><span>No Zaq</span>{e(zaq)}</td></tr>'
+        for quando, antes, zaq in itens
+    )
+    return f"""<table class="compara"><thead><tr><th></th><th>{e(coluna)}</th><th>No Zaq</th></tr></thead>
+<tbody>
+{linhas}
+</tbody></table>"""
+
+
 def pagina_ficha() -> str:
     p = PAGINA_FICHA
     modelos = "\n".join(
@@ -1076,10 +1154,6 @@ def pagina_ficha() -> str:
     def lista(itens) -> str:
         return '<ul class="lista">\n' + "\n".join(f"<li><b>{e(t)}</b> {e(d)}</li>" for t, d in itens) + "\n</ul>"
 
-    linhas = "\n".join(
-        f"<tr><th scope=\"row\">{e(quando)}</th><td><span>No papel</span>{e(papel)}</td><td><span>No Zaq</span>{e(zaq)}</td></tr>"
-        for quando, papel, zaq in p["comparacao"]
-    )
     em_branco = "".join(f'<div class="f-escrever"><p>{t}</p>{"<hr>" * n}</div>' for t, n in (("Exame", 3), ("Avaliação e hipótese", 3), ("Conduta", 5)))
     corpo = f"""{modelos}
 <section id="no-zaq"><h2>E se a ficha se preenchesse durante a consulta?</h2>
@@ -1088,10 +1162,7 @@ def pagina_ficha() -> str:
 <div><h3>No papel</h3><div class="quadro"><div class="folha">{em_branco}</div></div></div>
 <div><h3>No Zaq, depois da conversa</h3><figure class="quadro"><img src="/app/{img}" alt="{e(alt)}" width="{larg}" height="{alt_px}" loading="lazy"></figure></div>
 </div>
-<table class="compara"><thead><tr><th></th><th>Ficha de papel</th><th>No Zaq</th></tr></thead>
-<tbody>
-{linhas}
-</tbody></table>
+{tabela_compara(p["comparacao"], "Ficha de papel", "No papel")}
 <p class="dim">Veja as telas e o que mais ele faz em <a href="/{RAMOS[0]["slug"]}.html">sistema para clínica</a>. A tela é do sistema, com paciente inventado.</p></section>
 <section id="como-usar"><h2>Como usar a ficha</h2>
 {lista(p["usar"])}</section>"""
@@ -1121,7 +1192,151 @@ def pagina_ficha() -> str:
         h1=p["h1"], abertura=p["abertura"], corpo=corpo, perguntas=p["perguntas"], fecho=p["fecho"],
         msg="Oi! Peguei a ficha de anamnese no site e quero conhecer o Zaq para a minha clínica",
         nome_trilha="Ficha de anamnese", acao=f'<div class="escolha">{escolha}</div>',
-        css_extra=CSS_FICHA + CSS_PAGINA_FICHA + CSS_ANUNCIO, no_fim=script + script_anuncio("ficha", "E"),
+        css_extra=CSS_FICHA + CSS_COMPARA + CSS_PAGINA_FICHA + CSS_ANUNCIO, no_fim=script + script_anuncio("ficha", "E"),
+    )
+
+
+def linha_codigo(codigo: str, nome: str) -> str:
+    return f'<li><b>{codigo}</b><span>{e(nome)}</span><button type="button" class="copiar" data-codigo="{codigo}" aria-label="Copiar o código {codigo}">Copiar</button></li>'
+
+
+def pagina_tuss() -> str:
+    p, tabela = PAGINA_TUSS, codigos_tuss.ler()
+    grupos = "\n".join(
+        f"<details{' open' if i == 0 else ''}><summary>{e(nome)}</summary><ul class=\"codigos\">\n"
+        + "\n".join(linha_codigo(c, tabela[c]) for c in codigos) + "\n</ul></details>"
+        for i, (nome, codigos) in enumerate(codigos_tuss.DIA_A_DIA)
+    )
+    exemplos = "".join(f'<button type="button">{e(x)}</button>' for x in p["exemplos"])
+    acao = f"""<div class="busca"><label for="q">Nome do procedimento ou código</label>
+<input id="q" type="search" placeholder="Ex.: ultrassom do abdome" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+<div class="exemplos"><span>Experimente:</span>{exemplos}</div></div>"""
+    corpo = f"""<section id="resultado" hidden><h2>Resultado</h2><div id="achados" aria-live="polite"></div></section>
+<section id="dia-a-dia"><h2>Códigos do dia a dia da clínica</h2>
+<div class="grupos">
+{grupos}
+</div>
+<p class="fonte">Fonte: ANS, Padrão TISS, tabela 22, versão {codigos_tuss.VERSAO}, com {f"{len(tabela):,}".replace(",", ".")} códigos. Os códigos e os nomes estão como a ANS publica (licença CC BY-ND 3.0). <a href="https://www.gov.br/ans/pt-br/assuntos/prestadores/padrao-para-troca-de-informacao-de-saude-suplementar-2013-tiss/codigos-da-tuss" target="_blank" rel="noopener">Ver no site da ANS</a>.</p></section>
+<section id="convenio"><h2>Achar o código é a parte fácil. E o resto da guia?</h2>
+<p class="dim">O Zaq cuida do convênio da autorização até a conferência do que o plano pagou.</p>
+{tabela_compara(p["comparacao"], "Na mão", "Na mão")}
+<p class="dim">E a IA atende no WhatsApp e marca a consulta, com a agenda, o prontuário e o caixa no mesmo lugar. Veja em <a href="/{RAMOS[0]["slug"]}.html">sistema para clínica</a> e <a href="/{RAMOS[1]["slug"]}.html">sistema para policlínica</a>.</p></section>"""
+    sinonimos = json.dumps([list(x) for x in codigos_tuss.SINONIMOS], ensure_ascii=False, separators=(",", ":"))
+    primeiros = json.dumps([c for _, cs in codigos_tuss.DIA_A_DIA for c in cs], separators=(",", ":"))
+    script = r"""<script>
+(function(){
+  var SINONIMOS=__SINONIMOS__,PRIMEIROS=__PRIMEIROS__,ARQUIVO='/__ARQUIVO__',QUANTOS=30;
+  var campo=document.getElementById('q'),secao=document.getElementById('resultado'),achados=document.getElementById('achados'),dia=document.getElementById('dia-a-dia');
+  var tabela=null,pedido=null,espera=0;
+  function limpo(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/["“”]/g,'').replace(/\s+/g,' ').trim()}
+  function carregar(){
+    if(!pedido)pedido=fetch(ARQUIVO).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(l){
+      tabela=l.map(function(x){return{c:x[0],t:x[1],fim:x[2],b:' '+limpo(x[1]).replace(/[^a-z0-9.\/-]+/g,' ').replace(/([a-z0-9])[-\/](?=[a-z0-9])/g,'$1 ')+' '}});
+    }).catch(function(){pedido=null;throw 0});
+    return pedido;
+  }
+  var VAZIAS=/^(de|da|do|das|dos|e|a|o|as|os|em|no|na|nos|nas|com|para|por|ao|um|uma|exame|exames|codigo|tuss|tabela|qual)$/;
+  // palavra que a ANS quase nunca põe no nome: só vale quando está sozinha
+  var FRACAS=/^(cirurgia|operacao|medico|medica|completo|completa|simples|teste)$/;
+  // cada palavra vira uma lista de alternativas: a que a pessoa escreveu e a que a ANS usa
+  function termos(q){
+    var saem=[],fracas=[];
+    q=' '+q+' ';
+    SINONIMOS.forEach(function(s){
+      s[0].split('|').forEach(function(de){
+        var i;
+        while((i=q.indexOf(' '+de+' '))>=0){
+          s[1].split(' ').forEach(function(alt){saem.push(alt.split('|').map(function(a){return a==='*'?de:a}))});
+          q=q.slice(0,i)+' '+q.slice(i+de.length+1);
+        }
+      });
+    });
+    q.replace(/([a-z0-9])[-\/](?=[a-z0-9])/g,'$1 ').replace(/[^a-z0-9. ]/g,' ').split(' ').forEach(function(w){
+      if(!w||VAZIAS.test(w))return;
+      if(w.length>4&&/s$/.test(w))w=w.slice(0,-1);
+      var alts=w.length===1?['='+w,w]:w.length>5&&/[aeo]$/.test(w)?[w,w.slice(0,-1)]:[w];
+      (FRACAS.test(w)?fracas:saem).push(alts);
+    });
+    return saem.length?saem:fracas;
+  }
+  function onde(b,alt){return alt.charAt(0)==='='?b.indexOf(' '+alt.slice(1)+' '):b.indexOf(' '+alt)}
+  // o que a clínica usa todo dia vem na frente, na ordem da lista
+  function vez(c){var i=PRIMEIROS.indexOf(c);return i<0?0:20-i/8}
+  function procurar(texto){
+    var q=limpo(texto),num=q.replace(/[.\s-]/g,'');
+    if(/^\d{3,}$/.test(num))return{l:tabela.filter(function(x){return x.c.indexOf(num)===0}).sort(function(a,b){return vez(b.c)-vez(a.c)}),todas:true};
+    var ts=termos(q),r=[],melhor=0;
+    if(!ts.length)return{l:[],todas:true};
+    tabela.forEach(function(x){
+      var n=0,p=0;
+      ts.forEach(function(alts){
+        for(var i=0;i<alts.length;i++){
+          var k=onde(x.b,alts[i]);
+          if(k>=0){n++;p+=(k===0?14:0)+(i===0?5:0)-Math.min(k,60)/12;break}
+        }
+      });
+      if(!n)return;
+      p+=vez(x.c);
+      if(n>melhor)melhor=n;
+      r.push({x:x,n:n,p:p-(vez(x.c)?0:x.t.length/14)});
+    });
+    r=r.filter(function(y){return y.n===melhor}).sort(function(a,b){return b.p-a.p});
+    return{l:r.map(function(y){return y.x}),todas:melhor===ts.length};
+  }
+  function linha(x){
+    var li=document.createElement('li'),b=document.createElement('b'),s=document.createElement('span'),k=document.createElement('button');
+    b.textContent=x.c;s.textContent=x.t;
+    if(x.fim){
+      var f=x.fim.split('-').reverse().join('/'),n=document.createElement('small');
+      n.textContent=(new Date(x.fim+'T23:59:59')<new Date()?'Saiu da tabela em ':'Vale até ')+f;s.appendChild(n);
+    }
+    k.type='button';k.className='copiar';k.textContent='Copiar';k.setAttribute('data-codigo',x.c);k.setAttribute('aria-label','Copiar o código '+x.c);
+    li.appendChild(b);li.appendChild(s);li.appendChild(k);
+    return li;
+  }
+  function aviso(t){var p=document.createElement('p');p.textContent=t;achados.appendChild(p)}
+  function mostrar(){
+    var q=campo.value.trim();
+    secao.hidden=!q;dia.hidden=!!q;
+    document.querySelector('.exemplos').hidden=!!q;   // no celular, o resultado sobe para perto do teclado
+    achados.textContent='';
+    if(!q)return;
+    if(!tabela){
+      aviso('Abrindo a tabela...');
+      carregar().then(mostrar,function(){achados.textContent='';aviso('A tabela não abriu. Confira a internet e escreva de novo.')});
+      return;
+    }
+    if(q.length<2){aviso('Escreva mais uma letra.');return}
+    var r=procurar(q),n=r.l.length;
+    if(!n){aviso('Nada com esse nome. Tente outra palavra, ou só a parte principal: "joelho", "tórax", "glicose".');return}
+    if(!r.todas)aviso('Não achei com todas as palavras. O mais perto disso:');
+    else aviso(n===1?'1 código':n<=QUANTOS?n+' códigos':'Os '+QUANTOS+' primeiros de '+n.toLocaleString('pt-BR')+'. Escreva mais uma palavra para chegar mais perto.');
+    var ul=document.createElement('ul');ul.className='codigos';
+    r.l.slice(0,QUANTOS).forEach(function(x){ul.appendChild(linha(x))});
+    achados.appendChild(ul);
+  }
+  campo.addEventListener('focus',function(){carregar().catch(function(){})});
+  campo.addEventListener('input',function(){clearTimeout(espera);espera=setTimeout(mostrar,120)});
+  campo.addEventListener('keydown',function(ev){if(ev.key==='Enter'){clearTimeout(espera);mostrar();campo.blur()}});
+  document.querySelector('.exemplos').addEventListener('click',function(ev){if(ev.target.tagName==='BUTTON'){campo.value=ev.target.textContent;mostrar()}});
+  document.addEventListener('click',function(ev){
+    var b=ev.target.closest&&ev.target.closest('.copiar');
+    if(!b)return;
+    var c=b.getAttribute('data-codigo');
+    function foi(){b.textContent='Copiado';b.classList.add('foi');setTimeout(function(){b.textContent='Copiar';b.classList.remove('foi')},1600)}
+    function naMao(){var t=document.createElement('textarea');t.value=c;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var ok=document.execCommand('copy');t.remove();if(ok)foi()}
+    if(navigator.clipboard)navigator.clipboard.writeText(c).then(foi,naMao);else naMao();
+  });
+  if(campo.value)mostrar();
+})();
+</script>
+""".replace("__SINONIMOS__", sinonimos).replace("__PRIMEIROS__", primeiros).replace("__ARQUIVO__", codigos_tuss.ARQUIVO)
+    return pagina(
+        slug=p["slug"], titulo=p["titulo"], descricao=p["descricao"], eyebrow="Busca grátis, sem cadastro",
+        h1=p["h1"], abertura=p["abertura"], corpo=corpo, perguntas=p["perguntas"], fecho=p["fecho"],
+        msg="Oi! Usei a busca de código TUSS no site e quero conhecer o Zaq para a minha clínica",
+        nome_trilha="Código TUSS", acao=acao, css_extra=CSS_COMPARA + CSS_TUSS + CSS_ANUNCIO,
+        no_fim=script + script_anuncio("tuss", "F"),
     )
 
 
@@ -1150,6 +1365,7 @@ Preço sob orçamento (setup mais mensalidade), sem plano de prateleira. Contato
 - [Agente de IA para WhatsApp]({SITE}/{PAGINA_IA['slug']}.html)
 - [IA para empresas em Teresina]({SITE}/{PAGINA_TERESINA['slug']}.html)
 - [Ficha de anamnese grátis]({SITE}/{PAGINA_FICHA['slug']}.html): modelos em Word e PDF para consulta geral, estética e podologia
+- [Busca de código TUSS]({SITE}/{PAGINA_TUSS['slug']}.html): a tabela 22 da ANS ({codigos_tuss.VERSAO_TXT}), pelo nome do dia a dia ou pelo código
 - [O que mudou no Zaq]({SITE}/atualizacoes.html)
 
 ## Ramos
@@ -1181,7 +1397,8 @@ def main() -> None:
     if sem_arquivo:
         raise SystemExit(f"fichas sem PDF ou Word (rode ferramentas/fichas_anamnese.py): {sem_arquivo}")
     (RAIZ / f"{PAGINA_FICHA['slug']}.html").write_text(pagina_ficha(), encoding="utf-8")
-    gerados += [PAGINA_IA["slug"], PAGINA_TERESINA["slug"], PAGINA_FICHA["slug"]]
+    (RAIZ / f"{PAGINA_TUSS['slug']}.html").write_text(pagina_tuss(), encoding="utf-8")
+    gerados += [PAGINA_IA["slug"], PAGINA_TERESINA["slug"], PAGINA_FICHA["slug"], PAGINA_TUSS["slug"]]
     (RAIZ / "sitemap.xml").write_text(sitemap(gerados), encoding="utf-8")
     (RAIZ / "llms.txt").write_text(llms_txt(), encoding="utf-8")
     print(f"{len(gerados)} páginas, sitemap.xml e llms.txt gerados")
