@@ -25,19 +25,22 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import quote
 
+from fichas_anamnese import CSS_FICHA, CSS_PAPEL, FICHAS, ficha_html
+
 RAIZ = Path(__file__).resolve().parent.parent
 SITE = "https://zaq-ia.com"
 WHATS = "5586981885930"
 # O número oficial do Zaq, onde a IA responde primeiro. Só para quem vem do anúncio.
 WHATS_ANUNCIO = "5586995255525"
 # O código que o Zaq lê na mensagem e mostra na origem do lead: [#G1], ou com a letra do grupo de anúncio,
-# que vem no utm_content do link: A clínica, B estética, C hospital, D construção.
+# que vem no utm_content do link: A clínica, B estética, C hospital, D construção, E ficha de anamnese.
 CODIGO_ANUNCIO = "G1"
 # Os ramos com anúncio no Google e a mensagem pronta de quem chega por ele.
 ANUNCIO_MSG = {
     "clinica": "Oi! Vi o Zaq no Google e quero uma demonstração para a minha clínica.",
     "hospital": "Oi! Vi o Zaq no Google e quero uma demonstração para o meu hospital.",
     "obras": "Oi! Vi o Zaq no Google e quero uma demonstração para a minha construtora.",
+    "ficha": "Oi! Peguei a ficha de anamnese no site e quero uma demonstração do Zaq para a minha clínica.",
 }
 ANUNCIO_AVISO = "Quem responde primeiro é a nossa IA. Depois, uma pessoa da equipe continua com você."
 CSS_ANUNCIO = "\n.so-anuncio{color:var(--text-dim);font-size:.92rem;max-width:44ch;margin-top:12px}\n"
@@ -423,6 +426,39 @@ PAGINA_TERESINA = {
 # ---------------------------------------------------------------------------
 # Leitura da home
 # ---------------------------------------------------------------------------
+# A página da ficha: entrega o modelo pronto e, no fim, apresenta o Zaq. As perguntas e os arquivos da ficha moram em
+# fichas_anamnese.py. Prazo de guarda: Lei 13.787/2018, art. 6º; dado de saúde: Lei 13.709/2018, art. 5º, II (conferidas
+# em 29/12/2026). O que se diz do Zaq foi conferido no Guia no mesmo dia. O Zaq NÃO manda a ficha para o paciente
+# responder pelo celular: não prometer.
+PAGINA_FICHA = {
+    "slug": "ficha-de-anamnese",
+    "titulo": "Ficha de anamnese pronta: modelo grátis em Word e PDF | Zaq",
+    "h1": "Ficha de anamnese pronta para imprimir",
+    "descricao": "Baixe grátis a ficha de anamnese para consulta geral, estética e podologia. Em Word ou PDF, frente e verso, sem cadastro.",
+    "abertura": "Em PDF, ou em Word para você mudar. A frente é do paciente e o verso, do profissional. Escolha o modelo:",
+    "usar": [
+        ("A frente é do paciente.", "Ele responde na recepção e assina embaixo. Confira as respostas junto com ele no começo do atendimento."),
+        ("O verso é do profissional.", "Avaliação, conduta e os próximos atendimentos ficam na mesma folha."),
+        ("Pergunte de novo a cada retorno.", "Alergia, remédio e gravidez mudam. Anote a mudança com a data."),
+        ("Mude o que precisar.", "O arquivo do Word é seu: ponha a sua logo e troque as perguntas. É um modelo de apoio, e quem decide o que perguntar é o profissional responsável."),
+    ],
+    "zaq": [
+        ("A anamnese já abre pronta.", "O prontuário tem modelo por especialidade e salva sozinho enquanto o profissional escreve."),
+        ("A alergia não fica escondida na pasta.", "Ela aparece como alerta na agenda, antes de o paciente entrar."),
+        ("A IA escreve o rascunho.", "Com o OK do paciente, ela escuta a consulta. O profissional revisa, corrige e assina."),
+        ("E o resto da clínica vai junto.", "A IA atende no WhatsApp e marca a consulta, e a agenda, o caixa e o repasse ficam no mesmo lugar."),
+    ],
+    "perguntas": [
+        ("O que é a ficha de anamnese?", "É a entrevista que abre o atendimento, por escrito: o que a pessoa sente, as doenças que já teve, as alergias, os remédios que usa e os hábitos. É por ela que o profissional sabe o que pode e o que não pode fazer naquele caso."),
+        ("É grátis mesmo?", "É. Você baixa em PDF ou em Word, sem cadastro, e imprime quantas quiser."),
+        ("Preciso digitar os dados do paciente aqui?", "Não. A ficha sai em branco e é preenchida no papel. Nenhum dado de paciente passa por este site."),
+        ("Por quanto tempo devo guardar a ficha preenchida?", "Quando ela faz parte do prontuário do paciente, a Lei 13.787/2018 manda guardar por pelo menos 20 anos depois do último registro. Fora desse caso, confira a regra do seu conselho ou da vigilância sanitária da sua cidade."),
+        ("Quem pode ver a ficha?", "Só quem cuida do atendimento. Para a LGPD, informação de saúde é dado sensível: guarde em lugar fechado, com acesso controlado."),
+    ],
+    "fecho": ("Quer sair do papel?", "Mande uma mensagem no WhatsApp. A gente mostra o Zaq funcionando com a rotina da sua clínica, e o orçamento vai por escrito."),
+}
+
+
 def ler_ramos_da_home() -> dict[str, dict]:
     texto = (RAIZ / "index.html").read_text(encoding="utf-8")
     achados = {}
@@ -625,6 +661,46 @@ CSS_CLINICA = """
 }
 """
 
+# Só da página da ficha: a escolha do modelo, os botões de baixar e a folha. No papel (Ctrl+P) sai só a ficha escolhida.
+CSS_PAGINA_FICHA = """
+.escolha{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.escolha a{padding:12px 20px;border-radius:999px;border:1px solid var(--neon-borda);color:var(--text);font-weight:600;text-decoration:none}
+.escolha a:hover{border-color:var(--neon)}
+.escolha a[aria-current]{background:var(--text);border-color:var(--text);color:#0A0F0C}
+.modelo{padding:22px 0 14px;scroll-margin-top:70px}
+.modelo[hidden]{display:none}
+.modelo>.dim{margin-top:6px}
+.baixar{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 20px}
+.baixar .cta{margin:0}
+.cta.vazado{background:none;color:var(--text);border:1px solid var(--neon)}
+.cta.vazado:hover{background:var(--neon-fundo)}
+.moldura{position:relative;border-radius:10px;overflow:hidden}
+.folha{padding:26px 28px 34px}
+.recolhida{max-height:620px}
+.recolhida::after{content:"";position:absolute;inset:auto 0 0;height:150px;background:linear-gradient(transparent,#fff 72%)}
+.inteira{position:absolute;left:50%;bottom:20px;z-index:1;transform:translateX(-50%);font:600 1rem var(--body);padding:12px 20px;border-radius:999px;border:1px solid #0B6B45;background:#fff;color:#0B6B45;cursor:pointer;white-space:nowrap}
+.inteira:hover{background:#EEF5F1}
+.inteira:focus-visible{outline:2px solid #0B6B45;outline-offset:3px}
+.no-zaq{display:grid;gap:22px;margin-top:16px}
+.no-zaq figure,.no-zaq .lista{margin:0}
+@media(min-width:760px){.no-zaq{grid-template-columns:300px 1fr;align-items:center;gap:28px}}
+@media(max-width:560px){
+.folha{padding:20px 16px 28px}
+.escolha,.baixar{gap:8px}
+.escolha a{flex:1 1 auto;text-align:center;padding:12px 10px;font-size:.93rem;white-space:nowrap}
+.baixar .cta{flex:1 1 0;justify-content:center;padding:13px 8px;white-space:nowrap}
+}
+@media print{
+nav,footer,.glow,.trilha,.eyebrow,h1,.sub,.escolha,.modelo>h2,.modelo>.dim,.baixar,.inteira,main section:not(.folha section),.fecha{display:none!important}
+.wrap{max-width:none;padding:0}
+header,.modelo{padding:0}
+.moldura{overflow:visible;border-radius:0}
+.recolhida{max-height:none}
+.recolhida::after{display:none}
+""" + CSS_PAPEL + """.folha{padding:0}
+}
+"""
+
 FONTES = (
     '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
     '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
@@ -714,7 +790,8 @@ def bloco_rotina() -> str:
 <div class="rotina">
 {telas}
 </div>
-<p class="dim">E ao lado de cada conversa a IA sugere a resposta, resume e mostra o próximo passo. Mais detalhes em <a href="/{PAGINA_IA["slug"]}.html">agente de IA para WhatsApp</a>. As telas são do sistema, com pacientes inventados.</p></section>"""
+<p class="dim">E ao lado de cada conversa a IA sugere a resposta, resume e mostra o próximo passo. Mais detalhes em <a href="/{PAGINA_IA["slug"]}.html">agente de IA para WhatsApp</a>. As telas são do sistema, com pacientes inventados.</p>
+<p class="dim">Ainda usa papel? Baixe grátis a <a href="/{PAGINA_FICHA["slug"]}.html">ficha de anamnese pronta</a>, em Word ou PDF.</p></section>"""
 
 
 def bloco_troca(ramo: str) -> str:
@@ -731,13 +808,13 @@ def bloco_troca(ramo: str) -> str:
 <p class="dim">Depende do que o seu sistema deixa exportar. A gente confere isso antes de você decidir.</p></section>"""
 
 
-def script_anuncio(ramo: str) -> str:
+def script_anuncio(ramo: str, grupos: str = "A-D") -> str:
     """Quem vem do anúncio do Google fala com a IA do número oficial, com a mensagem que diz de onde veio.
 
     O link do anúncio leva utm_source=google&utm_medium=cpc; o gclid e os irmãos dele cobrem a marcação
     automática. Sem script, ou vindo de outro lugar, o botão fica como o HTML já traz: o WHATS.
 
-    O utm_content vem do endereço, que qualquer um edita: só a, b, c ou d entram no código.
+    O utm_content vem do endereço, que qualquer um edita: só as letras de `grupos` entram no código.
     """
     if CONVERSAO_GOOGLE and not re.fullmatch(r"AW-\d+/[\w-]+", CONVERSAO_GOOGLE):
         raise SystemExit("CONVERSAO_GOOGLE fora do formato AW-000000000/rotulo")
@@ -748,7 +825,7 @@ def script_anuncio(ramo: str) -> str:
   var anuncio=q.has('gclid')||q.has('gbraid')||q.has('wbraid')||(q.get('utm_source')==='google'&&q.get('utm_medium')==='cpc');
   if(!anuncio)return;
   var grupo=(q.get('utm_content')||'').toUpperCase();
-  var codigo='[#{CODIGO_ANUNCIO}'+(/^[A-D]$/.test(grupo)?grupo:'')+']';
+  var codigo='[#{CODIGO_ANUNCIO}'+(/^[{grupos}]$/.test(grupo)?grupo:'')+']';
   var botoes=document.querySelectorAll('a[href^="https://wa.me/"]');
   botoes.forEach(function(a){{
     a.href={destino}+encodeURIComponent(codigo);
@@ -830,13 +907,15 @@ FECHO = ("Me conta o seu ramo.", "Uma mensagem no WhatsApp e a gente te mostra o
 
 
 def pagina(*, slug, titulo, descricao, eyebrow, h1, abertura, corpo, perguntas, msg, nome_trilha,
-           css_extra="", ao_lado="", fecho=FECHO, no_fim="") -> str:
+           css_extra="", ao_lado="", fecho=FECHO, no_fim="", acao="") -> str:
+    """`acao` é o que vai embaixo do título no lugar do botão do WhatsApp, em página que entrega outra coisa primeiro."""
     url = f"{SITE}/{slug}.html"
     zap = link_whats(msg)
+    acao = acao or f'<a class="cta" href="{e(zap)}" target="_blank" rel="noopener">Pedir orçamento no WhatsApp →</a>'
     topo = f"""<p class="eyebrow">{e(eyebrow)}</p>
 <h1>{e(h1)}</h1>
 <p class="sub">{e(abertura)}</p>
-<a class="cta" href="{e(zap)}" target="_blank" rel="noopener">Pedir orçamento no WhatsApp →</a>"""
+{acao}"""
     if ao_lado:
         topo = f'<div class="abre"><div>\n{topo}\n<p class="so-anuncio" hidden>{e(ANUNCIO_AVISO)}</p>\n</div>\n{ao_lado}\n</div>'
     elif no_fim:
@@ -956,6 +1035,58 @@ def pagina_teresina() -> str:
     )
 
 
+def pagina_ficha() -> str:
+    p = PAGINA_FICHA
+    modelos = "\n".join(
+        f"""<article class="modelo" id="{f["id"]}"><h2>{e(f["nome"])}</h2>
+<p class="dim">{e(f["para"])}</p>
+<div class="baixar"><a class="cta" href="/fichas/{f["arquivo"]}.pdf" download>Baixar em PDF</a><a class="cta vazado" href="/fichas/{f["arquivo"]}.docx" download>Baixar em Word</a></div>
+<div class="moldura"><div class="folha">{ficha_html(f)}</div></div></article>"""
+        for f in FICHAS
+    )
+    img, larg, alt_px, alt = next(t[:4] for t in CLINICA["rotina"] if t[0] == "clinica-prontuario.webp")
+    escolha = "".join(f'<a href="#{f["id"]}">{e(f["nome"])}</a>' for f in FICHAS)
+
+    def lista(itens) -> str:
+        return '<ul class="lista">\n' + "\n".join(f"<li><b>{e(t)}</b> {e(d)}</li>" for t, d in itens) + "\n</ul>"
+
+    corpo = f"""{modelos}
+<section id="como-usar"><h2>Como usar a ficha</h2>
+{lista(p["usar"])}</section>
+<section id="no-zaq"><h2>Cansou da pasta de papel? No Zaq é assim</h2>
+<div class="no-zaq"><figure><img src="/app/{img}" alt="{e(alt)}" width="{larg}" height="{alt_px}" loading="lazy"></figure>
+{lista(p["zaq"])}</div>
+<p class="dim">Veja as telas e o que mais ele faz em <a href="/{RAMOS[0]["slug"]}.html">sistema para clínica</a>.</p></section>"""
+    # Sem script, as três fichas aparecem inteiras, uma embaixo da outra, e os botões do topo levam a cada uma.
+    script = """<script>
+(function(){
+  var modelos=[].slice.call(document.querySelectorAll('.modelo')),botoes=[].slice.call(document.querySelectorAll('.escolha a'));
+  function mostrar(id){
+    if(!modelos.some(function(m){return m.id===id}))id=modelos[0].id;
+    modelos.forEach(function(m){m.hidden=m.id!==id});
+    botoes.forEach(function(b){if(b.hash==='#'+id)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
+  }
+  botoes.forEach(function(b){b.addEventListener('click',function(ev){ev.preventDefault();history.replaceState(null,'',b.hash);mostrar(b.hash.slice(1))})});
+  window.addEventListener('hashchange',function(){mostrar(location.hash.slice(1))});
+  modelos.forEach(function(m){
+    var moldura=m.querySelector('.moldura'),b=document.createElement('button');
+    b.type='button';b.className='inteira';b.textContent='Ver a ficha inteira';
+    b.addEventListener('click',function(){moldura.classList.remove('recolhida');b.remove()});
+    moldura.classList.add('recolhida');moldura.appendChild(b);
+  });
+  mostrar(location.hash.slice(1));
+})();
+</script>
+"""
+    return pagina(
+        slug=p["slug"], titulo=p["titulo"], descricao=p["descricao"], eyebrow="Modelo grátis, sem cadastro",
+        h1=p["h1"], abertura=p["abertura"], corpo=corpo, perguntas=p["perguntas"], fecho=p["fecho"],
+        msg="Oi! Peguei a ficha de anamnese no site e quero conhecer o Zaq para a minha clínica",
+        nome_trilha="Ficha de anamnese", acao=f'<div class="escolha">{escolha}</div>',
+        css_extra=CSS_FICHA + CSS_PAGINA_FICHA + CSS_ANUNCIO, no_fim=script + script_anuncio("ficha", "E"),
+    )
+
+
 def sitemap(paginas: list[str]) -> str:
     urls = [f"{SITE}/"] + [f"{SITE}/{s}.html" for s in paginas] + [
         f"{SITE}/atualizacoes.html",
@@ -980,6 +1111,7 @@ Preço sob orçamento (setup mais mensalidade), sem plano de prateleira. Contato
 - [Início]({SITE}/)
 - [Agente de IA para WhatsApp]({SITE}/{PAGINA_IA['slug']}.html)
 - [IA para empresas em Teresina]({SITE}/{PAGINA_TERESINA['slug']}.html)
+- [Ficha de anamnese grátis]({SITE}/{PAGINA_FICHA['slug']}.html): modelos em Word e PDF para consulta geral, estética e podologia
 - [O que mudou no Zaq]({SITE}/atualizacoes.html)
 
 ## Ramos
@@ -1007,7 +1139,11 @@ def main() -> None:
         gerados.append(r["slug"])
     (RAIZ / f"{PAGINA_IA['slug']}.html").write_text(pagina_ia(), encoding="utf-8")
     (RAIZ / f"{PAGINA_TERESINA['slug']}.html").write_text(pagina_teresina(), encoding="utf-8")
-    gerados += [PAGINA_IA["slug"], PAGINA_TERESINA["slug"]]
+    sem_arquivo = [f["arquivo"] for f in FICHAS for ext in ("pdf", "docx") if not (RAIZ / "fichas" / f"{f['arquivo']}.{ext}").exists()]
+    if sem_arquivo:
+        raise SystemExit(f"fichas sem PDF ou Word (rode ferramentas/fichas_anamnese.py): {sem_arquivo}")
+    (RAIZ / f"{PAGINA_FICHA['slug']}.html").write_text(pagina_ficha(), encoding="utf-8")
+    gerados += [PAGINA_IA["slug"], PAGINA_TERESINA["slug"], PAGINA_FICHA["slug"]]
     (RAIZ / "sitemap.xml").write_text(sitemap(gerados), encoding="utf-8")
     (RAIZ / "llms.txt").write_text(llms_txt(), encoding="utf-8")
     print(f"{len(gerados)} páginas, sitemap.xml e llms.txt gerados")
